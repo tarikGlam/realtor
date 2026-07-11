@@ -1,0 +1,25 @@
+# Laravel 12 - Hostinger Root .htaccess
+# রাখার জায়গা: project root (যেমন: public_html/.htaccess)
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # HTTPS force করো (optional, recommended)
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # www redirect (optional)
+    # RewriteCond %{HTTP_HOST} !^www\.
+    # RewriteRule ^(.*)$ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # public/ folder এর real files/directories থাকলে সরাসরি serve করো
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -f [OR]
+    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -d
+    RewriteRule ^(.*)$ /public/$1 [L]
+
+    # বাকি সব request কে public/index.php-তে পাঠাও
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ /index.php [L]
+</IfModule>

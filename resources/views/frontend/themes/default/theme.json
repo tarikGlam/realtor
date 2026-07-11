@@ -1,0 +1,21 @@
+{
+    "name": "Default Theme",
+    "version": "1.0.0",
+    "description": "The default real estate developer theme.",
+    "author": "CodeCanyon",
+    "supported_blocks": [
+        "HeroSlider",
+        "FeaturedProjects",
+        "Philosophy",
+        "Testimonials",
+        "Gallery"
+    ],
+    "colors": {
+        "primary": "#008140",
+        "secondary": "#111111",
+        "accent": "#005a2d"
+    },
+    "fonts": {
+        "primary": "'Poppins', sans-serif"
+    }
+}

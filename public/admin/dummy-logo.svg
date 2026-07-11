@@ -1,0 +1,9 @@
+<svg width="160" height="48" viewBox="0 0 160 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
+  <title id="title">Admin logo placeholder</title>
+  <rect width="160" height="48" rx="14" fill="#F8FAFC"/>
+  <rect x="10" y="10" width="28" height="28" rx="8" fill="#111827"/>
+  <path d="M18 29.5L24 16.5L30 29.5M20.5 25H27.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="29" fill="#111827" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700">Admin</text>
+  <circle cx="128" cy="24" r="4" fill="#94A3B8"/>
+  <circle cx="140" cy="24" r="4" fill="#CBD5E1"/>
+</svg>

@@ -1,0 +1,27 @@
+# Laravel 12 - public/.htaccess
+# রাখার জায়গা: public_html/public/.htaccess
+
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Authorization Header pass করো
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Trailing slash redirect (শুধু directory না হলে)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Real file বা directory থাকলে সরাসরি serve করো
+    RewriteCond %{REQUEST_FILENAME} -d [OR]
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+
+    # বাকি সব request কে index.php-তে পাঠাও
+    RewriteRule ^ index.php [L]
+</IfModule>

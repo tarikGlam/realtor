@@ -1,0 +1,26 @@
+{
+    "name": "Aura",
+    "version": "1.0.0",
+    "description": "An ultra-minimalist, avant-garde, and photography-led theme for modern real estate developers. Inspired by Swiss graphic design and Awwwards-winning aesthetics.",
+    "author": "BinHafiz CMS",
+    "supported_blocks": [
+        "HeroSlider",
+        "FeaturedProjects",
+        "About",
+        "Statistics",
+        "Amenities",
+        "Testimonials",
+        "LatestNews",
+        "ConstructionUpdates",
+        "Cta",
+        "ContactForm"
+    ],
+    "colors": {
+        "primary": "#111111",
+        "secondary": "#F5F5F0",
+        "accent": "#6B7280"
+    },
+    "fonts": {
+        "primary": "'Inter', sans-serif"
+    }
+}

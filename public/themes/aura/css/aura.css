@@ -1,0 +1,401 @@
+/* 
+ * AURA THEME - Modern Real Estate CMS
+ * Minimalist, Awwwards-winning aesthetic
+ */
+
+:root {
+    --aura-bg: #F5F5F0;
+    --aura-bg-alt: #FFFFFF;
+    --aura-text: #111111;
+    --aura-text-muted: #6B7280;
+    --aura-border: #E5E5E0;
+    --aura-font-primary: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    
+    /* Dynamic CMS variables (will be injected by blade) */
+    --primary-color: #111111;
+}
+
+/* ====================================
+   BASE RESET & TYPOGRAPHY
+==================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-color: var(--aura-bg);
+    color: var(--aura-text);
+    font-family: var(--aura-font-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+}
+
+h1 { font-size: clamp(3rem, 8vw, 6rem); letter-spacing: -0.03em; }
+h2 { font-size: clamp(2.5rem, 5vw, 4rem); }
+h3 { font-size: clamp(1.5rem, 3vw, 2.5rem); }
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+a:hover {
+    opacity: 0.6;
+}
+
+ul { list-style: none; }
+
+/* ====================================
+   LAYOUT & GRID
+==================================== */
+.aura-container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 4vw;
+}
+
+.aura-section {
+    padding: 100px 0;
+}
+
+.aura-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2vw;
+}
+
+/* ====================================
+   COMPONENTS
+==================================== */
+/* Button */
+.aura-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2.5rem;
+    background-color: var(--primary-color);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s;
+    overflow: hidden;
+    position: relative;
+}
+
+.aura-btn::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: -1;
+}
+
+.aura-btn:hover {
+    transform: translateY(-4px);
+    color: #fff;
+    opacity: 1;
+}
+
+.aura-btn.outline {
+    background-color: transparent;
+    color: var(--aura-text);
+    border: 1px solid var(--aura-text);
+}
+.aura-btn.outline:hover {
+    background-color: var(--aura-text);
+    color: #fff;
+}
+
+/* Navigation */
+.aura-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem 4vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    transition: background-color 0.3s ease, padding 0.3s ease;
+}
+
+.aura-header.scrolled {
+    background-color: rgba(245, 245, 240, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 4vw;
+    border-bottom: 1px solid var(--aura-border);
+}
+
+.aura-logo {
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+}
+.aura-logo img {
+    height: 30px;
+    width: auto;
+}
+
+.aura-nav {
+    display: none;
+}
+@media (min-width: 992px) {
+    .aura-nav {
+        display: flex;
+        gap: 2.5rem;
+    }
+}
+
+.aura-nav a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    position: relative;
+}
+
+.aura-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--aura-text);
+    transition: width 0.3s ease;
+}
+
+.aura-nav a:hover::after, .aura-nav a.active::after {
+    width: 100%;
+}
+
+/* Hamburger */
+.aura-hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 101;
+}
+@media (min-width: 992px) {
+    .aura-hamburger { display: none; }
+}
+.aura-hamburger span {
+    display: block;
+    width: 30px;
+    height: 2px;
+    background-color: var(--aura-text);
+    transition: 0.3s ease;
+}
+
+/* Mobile Menu Overlay */
+.aura-mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--aura-bg-alt);
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-100%);
+    transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.aura-mobile-menu.active {
+    transform: translateY(0);
+}
+.aura-mobile-menu ul {
+    text-align: center;
+}
+.aura-mobile-menu li {
+    margin: 2rem 0;
+    overflow: hidden;
+}
+.aura-mobile-menu a {
+    font-size: 2.5rem;
+    letter-spacing: -0.02em;
+    display: inline-block;
+    transform: translateY(100%);
+    transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.aura-mobile-menu.active a {
+    transform: translateY(0);
+}
+
+/* ====================================
+   BLOCKS
+==================================== */
+
+/* Hero */
+.aura-hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 100px;
+}
+.aura-hero .aura-grid {
+    align-items: end;
+}
+.aura-hero-text {
+    grid-column: 1 / 6;
+    padding-bottom: 4vw;
+}
+.aura-hero-image {
+    grid-column: 6 / 13;
+    height: 80vh;
+    overflow: hidden;
+    position: relative;
+}
+.aura-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: center;
+}
+@media (max-width: 991px) {
+    .aura-hero { padding-top: 120px; flex-direction: column; }
+    .aura-hero .aura-grid { display: flex; flex-direction: column-reverse; }
+    .aura-hero-text { padding: 2rem 0; }
+    .aura-hero-image { height: 60vh; width: 100%; }
+}
+
+/* Featured Projects / Staggered Grid */
+.aura-projects-grid {
+    column-count: 2;
+    column-gap: 4vw;
+}
+@media (max-width: 768px) {
+    .aura-projects-grid { column-count: 1; }
+}
+.aura-project-card {
+    break-inside: avoid;
+    margin-bottom: 6vw;
+    position: relative;
+    display: block;
+}
+.aura-project-image {
+    width: 100%;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background: var(--aura-border);
+}
+.aura-project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.aura-project-card:hover .aura-project-image img {
+    transform: scale(1.05);
+}
+.aura-project-meta {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+.aura-project-meta h4 {
+    font-size: 1.25rem;
+    margin: 0;
+}
+.aura-project-meta span {
+    font-size: 0.85rem;
+    color: var(--aura-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Statistics */
+.aura-stats {
+    border-top: 1px solid var(--aura-border);
+    border-bottom: 1px solid var(--aura-border);
+    padding: 6vw 0;
+}
+.aura-stat-item {
+    grid-column: span 3;
+}
+@media (max-width: 768px) {
+    .aura-stat-item { grid-column: span 6; margin-bottom: 2rem; }
+}
+.aura-stat-number {
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-bottom: 0.5rem;
+}
+.aura-stat-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--aura-text-muted);
+}
+
+/* Footer */
+.aura-footer {
+    background-color: var(--aura-text);
+    color: var(--aura-bg);
+    padding: 100px 0 40px;
+}
+.aura-footer a {
+    color: var(--aura-text-muted);
+}
+.aura-footer a:hover {
+    color: var(--aura-bg);
+}
+.aura-footer h5 {
+    color: var(--aura-bg);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 2rem;
+}
+.aura-footer-bottom {
+    margin-top: 80px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--aura-text-muted);
+}
+
+/* Utilities */
+.gsap-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+}
+.gsap-mask {
+    overflow: hidden;
+}
+.gsap-mask > * {
+    transform: translateY(100%);
+}
