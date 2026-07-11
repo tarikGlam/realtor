@@ -1,17 +1,14 @@
 @extends('admin.layouts.master')
 
 @section('content')
-<div class="container my-5">
-    <div class="row mb-4">
-        <div class="col-md-8">
-            <h2 style="font-family: 'Playfair Display', serif; font-weight: 800; color: #0f3a5e;">
-                <i class="fas fa-user-circle"></i> Lead Details
-            </h2>
-        </div>
-        <div class="col-md-4 text-end">
-            <a href="{{ route('leads.index') }}" class="btn btn-secondary">
-                <i class="fas fa-arrow-left"></i> Back to Leads
-            </a>
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box mb-3 d-sm-flex align-items-center justify-content-between">
+                <h4 class="mb-0 font-size-18">Lead Details</h4>
+                <a href="{{ route('leads.index') }}" class="btn btn-outline-secondary">
+                    <x-tabler-arrow-left class="me-1" /> Back to Leads
+                </a>
+            </div>
         </div>
     </div>
 
@@ -62,7 +59,7 @@
                     @method('PUT')
                     <input type="hidden" name="status" value="contacted">
                     <button type="submit" class="btn btn-warning" {{ $lead->status == 'contacted' ? 'disabled' : '' }}>
-                        <i class="fas fa-phone"></i> Mark as Contacted
+                        <x-tabler-phone /> Mark as Contacted
                     </button>
                 </form>
 
@@ -71,11 +68,10 @@
                     @method('PUT')
                     <input type="hidden" name="status" value="closed">
                     <button type="submit" class="btn btn-success" {{ $lead->status == 'closed' ? 'disabled' : '' }}>
-                        <i class="fas fa-check"></i> Mark as Closed
+                        <x-tabler-check /> Mark as Closed
                     </button>
                 </form>
             </div>
         </div>
     </div>
-</div>
 @endsection

@@ -7,7 +7,7 @@
                 </div>
             @else
                 <div style="height: 150px; background-color: #f8f9fa; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: #adb5bd;">
-                    <i class="far fa-file-alt"></i>
+                    <x-tabler-file-text />
                 </div>
             @endif
             <div class="card-body p-2 text-center text-truncate" style="font-size: 12px;" title="{{ $m->original_name }}">
@@ -18,7 +18,7 @@
     </div>
 @empty
     <div class="col-12 text-center py-5 text-muted">
-        <i class="fas fa-folder-open mb-3" style="font-size: 3rem;"></i>
+        <x-tabler-folder-open class="mb-3" />
         <h5>No media found</h5>
         <p>Try adjusting your search or upload new files.</p>
     </div>

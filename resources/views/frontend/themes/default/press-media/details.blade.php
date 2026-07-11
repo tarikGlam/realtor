@@ -371,14 +371,14 @@
                 <div class="inner">
                     @if($pressMedia->category)
                         <span class="pm-category-pill">
-                            <i class="fa fa-tag"></i> {{ $pressMedia->category->name }}
+                            <x-tabler-tag /> {{ $pressMedia->category->name }}
                         </span>
                     @endif
                     <h1 class="hero-title pm-hero-title">{{ $pressMedia->title }}</h1>
                     <div class="pm-meta">
-                        <span><i class="fa fa-calendar"></i> {{ $pressMedia->created_at->format('d F, Y') }}</span>
+                        <span><x-tabler-calendar /> {{ $pressMedia->created_at->format('d F, Y') }}</span>
                         <span class="pm-meta-divider">·</span>
-                        <span><i class="fa fa-clock-o"></i> {{ $pressMedia->created_at->diffForHumans() }}</span>
+                        <span><x-tabler-clock /> {{ $pressMedia->created_at->diffForHumans() }}</span>
                     </div>
                 </div>
             </div>
@@ -399,7 +399,7 @@
 
                             {{-- Back Button --}}
                             <a href="{{ route('press-media') }}" class="pm-back-btn">
-                                <i class="fa fa-long-arrow-left"></i>
+                                <x-tabler-arrow-left />
                                 <span>Back to Press &amp; Media</span>
                             </a>
 
@@ -423,11 +423,11 @@
                                 @if($pressMedia->category)
                                     <a href="{{ url('/press-media/category/' . \Str::slug($pressMedia->category->name)) }}"
                                        class="pm-badge">
-                                        <i class="fa fa-tag"></i> {{ $pressMedia->category->name }}
+                                        <x-tabler-tag /> {{ $pressMedia->category->name }}
                                     </a>
                                 @endif
                                 <span class="pm-date">
-                                    <i class="fa fa-calendar"></i>
+                                    <x-tabler-calendar />
                                     {{ $pressMedia->created_at->format('d F, Y') }}
                                 </span>
                             </div>
@@ -448,21 +448,21 @@
                                     <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(request()->url()) }}"
                                        target="_blank" rel="noopener noreferrer"
                                        class="pm-share-btn pm-share-fb" title="Share on Facebook">
-                                        <i class="fa fa-facebook"></i>
+                                        <x-tabler-brand-facebook />
                                     </a>
                                     <a href="https://twitter.com/intent/tweet?url={{ urlencode(request()->url()) }}&text={{ urlencode($pressMedia->title) }}"
                                        target="_blank" rel="noopener noreferrer"
                                        class="pm-share-btn pm-share-tw" title="Share on Twitter">
-                                        <i class="fa fa-twitter"></i>
+                                        <x-tabler-brand-twitter />
                                     </a>
                                     <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ urlencode(request()->url()) }}&title={{ urlencode($pressMedia->title) }}"
                                        target="_blank" rel="noopener noreferrer"
                                        class="pm-share-btn pm-share-li" title="Share on LinkedIn">
-                                        <i class="fa fa-linkedin"></i>
+                                        <x-tabler-brand-linkedin />
                                     </a>
                                     <button class="pm-share-btn pm-share-copy"
                                             onclick="copyLink()" title="Copy Link">
-                                        <i class="fa fa-link"></i>
+                                        <x-tabler-link />
                                     </button>
                                 </div>
                             </div>
@@ -510,7 +510,7 @@
                                                     <img src="{{ $relImg }}" alt="{{ $item->title }}">
                                                 @else
                                                     <div class="pm-related-placeholder">
-                                                        <i class="fa fa-newspaper-o"></i>
+                                                        <x-tabler-news />
                                                     </div>
                                                 @endif
                                             </div>
@@ -545,7 +545,7 @@
 
 {{-- Copy Toast --}}
 <div id="copy-toast">
-    <i class="fa fa-check" style="margin-right:0.5rem;"></i> Link copied!
+    <x-tabler-check /> Link copied!
 </div>
 
 @endsection

@@ -51,6 +51,14 @@ class SettingController extends Controller
                         }
                     }
 
+                    // Handle array values (e.g., dynamic repeaters)
+                    if (is_array($value)) {
+                        $value = json_encode(array_values(array_filter($value, function($item) {
+                            if (is_array($item)) return count(array_filter($item)) > 0;
+                            return !empty($item);
+                        })));
+                    }
+
                     Setting::updateOrCreate(
                         ['group' => $group, 'key' => $key],
                         ['value' => $value]

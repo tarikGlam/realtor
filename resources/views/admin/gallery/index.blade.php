@@ -5,30 +5,31 @@
 @section('content')
 
 {{-- ==================== PAGE HEADER ==================== --}}
-<div class="page-header">
-    <div class="header-content">
-        <h1><i class="fas fa-images me-2" style="color:var(--primary)"></i>Image Gallery</h1>
-        <p>Manage and organize your image gallery</p>
-    </div>
-    <div class="d-flex gap-2 flex-wrap align-items-center">
-        <button class="btn btn-danger d-none" id="bulkDeleteBtn" onclick="confirmBulkDelete()">
-            <i class="fas fa-trash"></i> Delete Selected (<span id="selectedCount">0</span>)
-        </button>
-        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createGalleryModal">
-            <i class="fas fa-plus"></i> Upload Images
-        </button>
+<div class="row">
+    <div class="col-12">
+        <div class="page-title-box mb-3 d-sm-flex align-items-center justify-content-between">
+            <h4 class="mb-0 font-size-18">Image Gallery</h4>
+            <div class="d-flex gap-2 flex-wrap align-items-center">
+                <button class="btn btn-danger d-none" id="bulkDeleteBtn" onclick="confirmBulkDelete()">
+                    <x-tabler-trash class="me-1" /> Delete Selected (<span id="selectedCount">0</span>)
+                </button>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createGalleryModal">
+                    <x-tabler-plus class="me-1" /> Upload Images
+                </button>
+            </div>
+        </div>
     </div>
 </div>
 
 {{-- ==================== ALERTS ==================== --}}
 @if(session('success'))
     <div class="gallery-alert gallery-alert-success" id="successAlert">
-        <i class="fas fa-check-circle"></i> {{ session('success') }}
+        <x-tabler-circle-check /> {{ session('success') }}
     </div>
 @endif
 @if($errors->any())
     <div class="gallery-alert gallery-alert-danger" id="errorAlert">
-        <i class="fas fa-exclamation-circle"></i> {{ $errors->first() }}
+        <x-tabler-alert-circle /> {{ $errors->first() }}
     </div>
 @endif
 
@@ -37,7 +38,7 @@
     <div class="filter-left">
         {{-- Status filter --}}
         <div class="filter-group">
-            <i class="fas fa-filter"></i>
+            <x-tabler-filter />
             <select class="filter-select" onchange="filterByStatus(this.value)">
                 <option value="">All Status</option>
                 <option value="active"   {{ request('status') == 'active'   ? 'selected' : '' }}>Active</option>
@@ -52,7 +53,7 @@
     </div>
     <div class="filter-right">
         <span class="image-count">
-            <i class="fas fa-photo-film"></i>
+            <x-tabler-movie />
             {{ $images->total() }} image{{ $images->total() != 1 ? 's' : '' }}
         </span>
     </div>
@@ -75,7 +76,7 @@
 
             {{-- Status Badge --}}
             <span class="status-pill {{ $image->is_active ? 'pill-active' : 'pill-inactive' }}">
-                <i class="fas {{ $image->is_active ? 'fa-eye' : 'fa-eye-slash' }}"></i>
+                @if($image->is_active) <x-tabler-eye /> @else <x-tabler-eye-off /> @endif
                 {{ $image->is_active ? 'Active' : 'Inactive' }}
             </span>
 
@@ -92,7 +93,7 @@
                             class="overlay-btn btn-view"
                             onclick="openLightbox('{{ $image->image_url }}')"
                             title="View Full Size">
-                        <i class="fas fa-expand-alt"></i>
+                        <x-tabler-arrows-maximize />
                     </button>
 
                     {{-- Toggle Active / Inactive --}}
@@ -102,7 +103,7 @@
                         <button type="submit"
                                 class="overlay-btn {{ $image->is_active ? 'btn-toggle-on' : 'btn-toggle-off' }}"
                                 title="{{ $image->is_active ? 'Deactivate' : 'Activate' }}">
-                            <i class="fas {{ $image->is_active ? 'fa-eye-slash' : 'fa-eye' }}"></i>
+                            @if($image->is_active) <x-tabler-eye-off /> @else <x-tabler-eye /> @endif
                         </button>
                     </form>
 
@@ -111,7 +112,7 @@
                             class="overlay-btn btn-delete"
                             onclick="openDeleteModal({{ $image->id }})"
                             title="Delete">
-                        <i class="fas fa-trash-alt"></i>
+                        <x-tabler-trash />
                     </button>
                 </div>
             </div>
@@ -130,12 +131,12 @@
 
 @else
     <div class="gallery-empty">
-        <i class="fas fa-images"></i>
+        <x-tabler-photo />
         <h4>No Images Yet</h4>
         <p>Upload your first images to get started.</p>
         <button class="btn btn-primary btn-lg"
                 data-bs-toggle="modal" data-bs-target="#createGalleryModal">
-            <i class="fas fa-upload me-2"></i> Upload Images
+            <x-tabler-upload class="me-2" /> Upload Images
         </button>
     </div>
 @endif
@@ -147,10 +148,10 @@
         <div class="modal-content gallery-modal">
             <div class="modal-header">
                 <h5 class="modal-title">
-                    <i class="fas fa-cloud-upload-alt me-2"></i>Upload Images
+                    <x-tabler-cloud-upload class="me-2" />Upload Images
                 </h5>
                 <button type="button" class="gm-close" data-bs-dismiss="modal">
-                    <i class="fas fa-times"></i>
+                    <x-tabler-x />
                 </button>
             </div>
 
@@ -171,14 +172,14 @@
                                multiple
                                required>
                         <div class="dropzone-icon">
-                            <i class="fas fa-cloud-upload-alt"></i>
+                            <x-tabler-cloud-upload />
                         </div>
                         <p class="dropzone-text">Drag & Drop images here</p>
                         <p class="dropzone-hint">
                             JPEG, PNG, GIF, WebP &bull; Max 4MB each &bull; Multiple files supported
                         </p>
                         <label for="galleryImages" class="dropzone-browse-btn">
-                            <i class="fas fa-folder-open me-2"></i> Browse Files
+                            <x-tabler-folder-open class="me-2" /> Browse Files
                         </label>
                     </div>
 
@@ -195,7 +196,7 @@
                             class="btn btn-primary"
                             id="uploadSubmitBtn"
                             disabled>
-                        <i class="fas fa-upload me-1"></i>
+                        <x-tabler-upload class="me-1" />
                         Upload <span id="uploadCount"></span>
                     </button>
                 </div>
@@ -212,14 +213,14 @@
             <div class="modal-header"
                  style="background:rgba(239,68,68,0.08);border-bottom-color:rgba(239,68,68,0.2);">
                 <h5 class="modal-title" style="color:#ef4444">
-                    <i class="fas fa-trash me-2"></i>Delete Image
+                    <x-tabler-trash class="me-2" />Delete Image
                 </h5>
                 <button type="button" class="gm-close" data-bs-dismiss="modal">
-                    <i class="fas fa-times"></i>
+                    <x-tabler-x />
                 </button>
             </div>
             <div class="modal-body text-center py-4">
-                <i class="fas fa-exclamation-triangle fa-3x mb-3" style="color:#f59e0b"></i>
+                <x-tabler-alert-triangle class="mb-3" />
                 <p class="mb-1">Are you sure you want to delete this image?</p>
                 <small class="text-muted">This action cannot be undone.</small>
             </div>
@@ -228,7 +229,7 @@
                 <form id="deleteGalleryForm" action="" method="POST">
                     @csrf @method('DELETE')
                     <button type="submit" class="btn btn-danger">
-                        <i class="fas fa-trash me-1"></i> Delete
+                        <x-tabler-trash class="me-1" /> Delete
                     </button>
                 </form>
             </div>
@@ -241,7 +242,7 @@
 <div class="lightbox-overlay" id="lightboxOverlay" onclick="closeLightbox()">
     <div class="lightbox-inner" onclick="event.stopPropagation()">
         <button class="lightbox-close" onclick="closeLightbox()">
-            <i class="fas fa-times"></i>
+            <x-tabler-x />
         </button>
         <img id="lightboxImg" src="" alt="">
     </div>

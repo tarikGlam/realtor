@@ -41,9 +41,16 @@ class PressMediaController extends Controller
             ->with('success', 'Press media created successfully!');
     }
 
+    public function create()
+    {
+        $categories = PressMediaCategory::latest()->get();
+        return view('admin.press-media.create', compact('categories'));
+    }
+
     public function edit(PressMedia $pressMedia)
     {
-        abort(404);
+        $categories = PressMediaCategory::latest()->get();
+        return view('admin.press-media.edit', compact('pressMedia', 'categories'));
     }
 
     public function update(Request $request, PressMedia $pressMedia)

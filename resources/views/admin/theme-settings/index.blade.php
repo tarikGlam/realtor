@@ -1,18 +1,17 @@
 @extends('admin.layouts.master')
 
 @section('content')
-<div class="container my-5">
-    <div class="row mb-4">
-        <div class="col-md-12">
-            <h2 style="font-family: 'Playfair Display', serif; font-weight: 800; color: #0f3a5e;">
-                <i class="fas fa-paint-brush"></i> Theme Settings
-            </h2>
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box mb-3">
+                <h4 class="mb-0 font-size-18">Theme Settings</h4>
+            </div>
         </div>
     </div>
 
     @if (session('success'))
         <div class="alert alert-success alert-dismissible fade show" role="alert">
-            <i class="fas fa-check-circle"></i> {{ session('success') }}
+            <x-tabler-circle-check /> {{ session('success') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
@@ -74,11 +73,10 @@
 
                 <div class="text-end mt-4">
                     <button type="submit" class="btn btn-primary px-4">
-                        <i class="fas fa-save"></i> Save Settings
+                        <x-tabler-device-floppy /> Save Settings
                     </button>
                 </div>
             </form>
         </div>
     </div>
-</div>
 @endsection

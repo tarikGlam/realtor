@@ -126,3 +126,10 @@ body:has(.sidebar.collapsed) .navbar-content { padding-left: 104px; }
     .container-main { padding: 18px 12px; }
     .toolbar-context strong { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
+
+.table {
+    background: #fff; 
+    border: 1px solid var(--border);
+    border-radius: 12px; 
+    box-shadow: 0 1px 3px rgba(16,24,40,.06);
+}

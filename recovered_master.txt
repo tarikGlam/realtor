@@ -1,0 +1,88 @@
+Created At: 2026-07-11T08:06:34Z
+Completed At: 2026-07-11T08:06:35Z
+File Path: `file:///c:/laragon/www/binhafiz/resources/views/admin/layouts/master.blade.php`
+Total Lines: 975
+Total Bytes: 33022
+Showing lines 1 to 80
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: <!DOCTYPE html>
+2: <html lang="en">
+3: 
+4: <head>
+5:     <meta charset="UTF-8">
+6:     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+7:     <title>{{ config('cms.company_name') }} - @yield('title', 'Dashboard')</title>
+8: 
+9:     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+10:     <link
+11:         href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+12:         rel="stylesheet">
+13:     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+14:     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+15:     <link href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css" rel="stylesheet">
+16:     <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+17:     <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">
+18:     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+19: 
+20:     @stack('styles')
+21: 
+22:     <style>
+23:         * {
+24:             margin: 0;
+25:             padding: 0;
+26:             box-sizing: border-box;
+27:         }
+28: 
+29:         :root {
+30:             --primary: #0f5a9e;
+31:             --primary-light: #1e7bc9;
+32:             --primary-dark: #0a3d6d;
+33:             --secondary: #00d9ff;
+34:             --accent: #16a3e8;
+35:             --bg-light: #f8fafc;
+36:             --bg-lighter: #ffffff;
+37:             --surface: #ffffff;
+38:             --surface-light: #f3f7fb;
+39:             --text-primary: #1f2937;
+40:             --text-secondary: #6b7280;
+41:             --text-muted: #9ca3af;
+42:             --border: rgba(15, 90, 158, 0.15);
+43:             --success: #10b981;
+44:             --warning: #f59e0b;
+45:             --danger: #ef4444;
+46:             --divider: rgba(15, 90, 158, 0.1);
+47:         }
+48: 
+49:         html,
+50:         body {
+51:             height: 100%;
+52:             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+53:             background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-lighter) 50%, #f0f5fb 100%);
+54:             color: var(--text-secondary);
+55:             overflow-x: hidden;
+56:         }
+57: 
+58:         /* ===== NAVBAR ===== */
+59:         .navbar {
+60:             background: linear-gradient(90deg, var(--bg-lighter) 0%, var(--surface-light) 100%);
+61:             backdrop-filter: blur(20px);
+62:             border-bottom: 2px solid var(--border);
+63:             padding: 0.75rem 0;
+64:             position: fixed;
+65:             width: 100%;
+66:             top: 0;
+67:             z-index: 1000;
+68:             box-shadow: 0 4px 20px rgba(15, 90, 158, 0.1);
+69:             height: 60px;
+70:         }
+71: 
+72:         .navbar-content {
+73:             display: flex;
+74:             justify-content: flex-end;
+75:             align-items: center;
+76:             padding: 0 2rem;
+77:             max-width: 1800px;
+78:             margin: 0 auto;
+79:             width: 100%;
+80:             height: 100%;
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.

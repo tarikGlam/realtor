@@ -31,7 +31,19 @@ class Setting extends Model
             }
 
             $setting = $query->first();
-            return $setting ? $setting->value : $default;
+            
+            if ($setting) {
+                $val = $setting->value;
+                if (is_string($val) && (str_starts_with(trim($val), '[') || str_starts_with(trim($val), '{'))) {
+                    $decoded = json_decode($val, true);
+                    if (json_last_error() === JSON_ERROR_NONE) {
+                        return $decoded;
+                    }
+                }
+                return $val;
+            }
+            
+            return $default;
         });
     }
 }

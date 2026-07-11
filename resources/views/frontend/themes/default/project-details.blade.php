@@ -205,7 +205,7 @@
                     <div style="margin-bottom: 30px; padding: 20px; background: #f9f9f9; border-radius: 8px;">
                         <h5 style="margin-bottom: 5px;">{{ $update->title }}</h5>
                         <small style="color: #666; display: block; margin-bottom: 10px;">
-                            <i class="fa fa-calendar"></i> {{ \Carbon\Carbon::parse($update->date)->format('F j, Y') }}
+                            <x-tabler-calendar /> {{ \Carbon\Carbon::parse($update->date)->format('F j, Y') }}
                         </small>
                         @if ($update->description)
                             <p style="margin-bottom: 15px;">{{ $update->description }}</p>
@@ -317,13 +317,13 @@
             <div class="project-downloads-wrap">
                 @if ($project->floor_plan)
                     <a href="{{ asset($project->floor_plan) }}" target="_blank" class="project-download-btn">
-                        <i class="fa fa-file-pdf-o"></i>
+                        <x-tabler-file-type-pdf />
                         <span>Floor Plan</span>
                     </a>
                 @endif
                 @if ($project->features)
                     <a href="{{ asset($project->features) }}" target="_blank" class="project-download-btn">
-                        <i class="fa fa-file-pdf-o"></i>
+                        <x-tabler-file-type-pdf />
                         <span>Features</span>
                     </a>
                 @endif

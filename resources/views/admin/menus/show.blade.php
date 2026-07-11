@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('admin.layouts.master')
 
 @section('title', 'Edit Menu: ' . $menu->name)
 
@@ -18,11 +18,10 @@
 @endsection
 
 @section('content')
-<div class="container-fluid">
     <div class="row mb-3">
         <div class="col-12 d-flex justify-content-between align-items-center">
             <h4 class="mb-sm-0 font-size-18">Edit Menu: {{ $menu->name }}</h4>
-            <a href="{{ route('menus.index') }}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back to Menus</a>
+            <a href="{{ route('menus.index') }}" class="btn btn-secondary"><x-tabler-arrow-left /> Back to Menus</a>
         </div>
     </div>
 
@@ -125,7 +124,6 @@
             </div>
         </div>
     </div>
-</div>
 
 <form id="deleteForm" method="POST" class="d-none">
     @csrf

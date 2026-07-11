@@ -4,12 +4,13 @@
 
 @section('content')
 
-    <div class="page-header">
-        <div class="header-content">
-            <h1><i class="fas fa-language me-2" style="color:var(--primary)"></i>Languages</h1>
-            <p>Manage website languages for multilingual support</p>
+<div class="row">
+    <div class="col-12">
+        <div class="page-title-box mb-3">
+            <h4 class="mb-0 font-size-18">Languages</h4>
         </div>
     </div>
+</div>
 
     @if(session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
@@ -84,7 +85,7 @@
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this language?')">
-                                                    <i class="fas fa-trash"></i>
+                                                    <x-tabler-trash />
                                                 </button>
                                             </form>
                                         @endif

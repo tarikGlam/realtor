@@ -1,753 +1,771 @@
 @extends('admin.layouts.master')
-
+@section('title', 'Edit About Section')
 @section('content')
-<style>
-    :root {
-        --primary: #0066cc;
-        --primary-light: #3399ff;
-        --secondary: #00d4ff;
-        --success: #10b981;
-        --danger: #ef4444;
-        --dark: #0f172a;
-        --dark-secondary: #1e293b;
-        --bg-primary: #f8f9fc;
-        --text-primary: #1f2937;
-        --text-secondary: #6b7280;
-        --border-color: #e5e7eb;
-    }
-
-    * {
-        font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    }
-
-    body {
-        background: linear-gradient(135deg, var(--bg-primary) 0%, #f3f4f8 100%);
-    }
-
-    .about-form-container {
-        min-height: 100vh;
-        padding: 3rem 0;
-    }
-
-    /* Page Header */
-    .form-header {
-        margin-bottom: 3rem;
-        animation: fadeInDown 0.6s ease forwards;
-    }
-
-    .form-header h1 {
-        font-size: 2.5rem;
-        font-weight: 800;
-        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        letter-spacing: -1px;
-        margin-bottom: 0.5rem;
-    }
-
-    .form-header p {
-        font-size: 1.1rem;
-        color: var(--text-secondary);
-        font-weight: 500;
-    }
-
-    /* Main Card */
-    .form-card {
-        background: var(--white);
-        border-radius: 16px;
-        box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
-        overflow: hidden;
-        border: 1px solid rgba(0, 102, 204, 0.08);
-        animation: fadeInUp 0.7s ease forwards;
-        position: relative;
-    }
-
-    .form-card::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 4px;
-        background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
-    }
-
-    .form-body {
-        padding: 3rem;
-    }
-
-    /* Form Groups */
-    .form-group {
-        margin-bottom: 2rem;
-        animation: fadeInUp 0.8s ease forwards;
-    }
-
-    .form-group:nth-child(1) { animation-delay: 0.1s; }
-    .form-group:nth-child(2) { animation-delay: 0.2s; }
-    .form-group:nth-child(3) { animation-delay: 0.3s; }
-    .form-group:nth-child(4) { animation-delay: 0.4s; }
-    .form-group:nth-child(5) { animation-delay: 0.5s; }
-
-    .form-group label {
-        display: flex;
-        align-items: center;
-        gap: 0.6rem;
-        font-size: 1rem;
-        font-weight: 700;
-        color: var(--text-primary);
-        margin-bottom: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    .form-group label i {
-        font-size: 1.1rem;
-        background: linear-gradient(135deg, var(--primary), var(--secondary));
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
-
-    .required-star {
-        color: var(--danger);
-        margin-left: 0.3rem;
-    }
-
-    /* Input Styling */
-    .form-control,
-    .custom-file-input,
-    textarea {
-        height: 50px;
-        padding: 0.8rem 1rem;
-        border: 2px solid var(--border-color);
-        border-radius: 10px;
-        font-size: 0.95rem;
-        color: var(--text-primary);
-        background: var(--white);
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        font-family: inherit;
-    }
-
-    textarea {
-        height: auto;
-        resize: vertical;
-        min-height: 120px;
-    }
-
-    .form-control:focus,
-    textarea:focus {
-        border-color: var(--primary);
-        box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.1);
-        outline: none;
-    }
-
-    .form-control::placeholder {
-        color: var(--text-secondary);
-    }
-
-    /* Custom File Input */
-    .custom-file {
-        position: relative;
-        display: block;
-        margin-bottom: 1rem;
-    }
-
-    .custom-file-input {
-        display: none;
-    }
-
-    .custom-file-label {
-        display: block;
-        padding: 0.8rem 1rem;
-        background: linear-gradient(135deg, rgba(0, 102, 204, 0.05) 0%, rgba(0, 212, 255, 0.05) 100%);
-        border: 2px dashed var(--primary);
-        border-radius: 10px;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        text-align: center;
-        font-weight: 600;
-        color: var(--primary);
-        position: relative;
-    }
-
-    .custom-file-label::before {
-        content: '📁';
-        font-size: 1.5rem;
-        display: block;
-        margin-bottom: 0.5rem;
-    }
-
-    .custom-file-input:focus ~ .custom-file-label {
-        border-color: var(--primary);
-        background: linear-gradient(135deg, rgba(0, 102, 204, 0.1) 0%, rgba(0, 212, 255, 0.1) 100%);
-        box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.1);
-    }
-
-    .custom-file-input ~ .custom-file-label::after {
-        content: '';
-    }
-
-    /* Image Preview */
-    .image-preview-container {
-        margin-top: 1.5rem;
-        padding: 1.5rem;
-        background: linear-gradient(135deg, rgba(0, 102, 204, 0.05) 0%, rgba(0, 212, 255, 0.05) 100%);
-        border-radius: 12px;
-        border: 1px solid rgba(0, 102, 204, 0.2);
-    }
-
-    .image-preview-label {
-        font-weight: 700;
-        color: var(--text-primary);
-        margin-bottom: 0.75rem;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-    }
-
-    .image-preview-label i {
-        color: var(--primary);
-    }
-
-    .preview-image {
-        max-width: 350px;
-        border-radius: 12px;
-        box-shadow: 0 10px 30px rgba(0, 102, 204, 0.15);
-        transition: transform 0.3s ease;
-    }
-
-    .preview-image:hover {
-        transform: scale(1.02);
-    }
-
-    /* Helper Text */
-    .form-text {
-        display: block;
-        margin-top: 0.5rem;
-        font-size: 0.85rem;
-        color: var(--text-secondary);
-        font-weight: 500;
-    }
-
-    /* Error Messages */
-    .invalid-feedback {
-        display: block;
-        color: var(--danger);
-        font-size: 0.85rem;
-        margin-top: 0.5rem;
-        font-weight: 600;
-    }
-
-    .is-invalid {
-        border-color: var(--danger) !important;
-    }
-
-    .is-invalid:focus {
-        box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1) !important;
-    }
-
-    /* Toggle Switch */
-    .custom-control-input {
-        width: 60px;
-        height: 32px;
-        cursor: pointer;
-        appearance: none;
-        border-radius: 16px;
-        background: var(--border-color);
-        border: none;
-        position: relative;
-        transition: all 0.3s ease;
-        outline: none;
-    }
-
-    .custom-control-input::before {
-        content: '';
-        position: absolute;
-        width: 28px;
-        height: 28px;
-        background: var(--white);
-        border-radius: 14px;
-        top: 2px;
-        left: 2px;
-        transition: all 0.3s ease;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    }
-
-    .custom-control-input:checked {
-        background: linear-gradient(135deg, var(--primary), var(--secondary));
-    }
-
-    .custom-control-input:checked::before {
-        left: 30px;
-    }
-
-    .custom-control-label {
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        gap: 0.8rem;
-        font-weight: 700;
-        color: var(--text-primary);
-        margin-left: 0.5rem;
-    }
-
-    /* Form Actions */
-    .form-actions {
-        display: flex;
-        gap: 1rem;
-        margin-top: 2.5rem;
-        padding-top: 2rem;
-        border-top: 2px solid var(--border-color);
-        animation: fadeInUp 0.9s ease forwards;
-    }
-
-    .btn {
-        padding: 0.9rem 2rem;
-        border: none;
-        border-radius: 10px;
-        font-weight: 700;
-        font-size: 1rem;
-        cursor: pointer;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    .btn-primary {
-        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-        color: var(--white);
-        box-shadow: 0 10px 30px rgba(0, 102, 204, 0.3);
-    }
-
-    .btn-primary:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 15px 40px rgba(0, 102, 204, 0.4);
-    }
-
-    .btn-primary:active {
-        transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-        background: var(--border-color);
-        color: var(--text-primary);
-        border: 2px solid var(--border-color);
-    }
-
-    .btn-secondary:hover {
-        background: var(--text-primary);
-        color: var(--white);
-        transform: translateY(-3px);
-    }
-
-    /* Sidebar */
-    .form-sidebar {
-        animation: fadeInRight 0.8s ease forwards;
-    }
-
-    .sidebar-card {
-        background: var(--white);
-        border-radius: 12px;
-        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-        overflow: hidden;
-        border: 1px solid rgba(0, 102, 204, 0.08);
-        margin-bottom: 1.5rem;
-        transition: all 0.3s ease;
-    }
-
-    .sidebar-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 15px 40px rgba(15, 23, 42, 0.1);
-    }
-
-    .sidebar-card-header {
-        padding: 1rem 1.5rem;
-        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-        color: var(--white);
-        font-weight: 700;
-        font-size: 0.95rem;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        display: flex;
-        align-items: center;
-        gap: 0.6rem;
-    }
-
-    .sidebar-card-body {
-        padding: 1.5rem;
-        font-size: 0.9rem;
-        line-height: 1.8;
-    }
-
-    .sidebar-card-body ul {
-        list-style: none;
-        padding: 0;
-    }
-
-    .sidebar-card-body li {
-        margin-bottom: 1rem;
-        color: var(--text-secondary);
-    }
-
-    .sidebar-card-body li strong {
-        color: var(--text-primary);
-    }
-
-    .sidebar-badge {
-        display: inline-block;
-        background: linear-gradient(135deg, var(--danger), #ff6b6b);
-        color: var(--white);
-        padding: 0.4rem 0.7rem;
-        border-radius: 6px;
-        font-size: 0.75rem;
-        font-weight: 700;
-        margin-right: 0.5rem;
-    }
-
-    /* Header Navigation */
-    .header-nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 2rem;
-        gap: 1rem;
-    }
-
-    .back-button {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
-        padding: 0.8rem 1.5rem;
-        background: var(--border-color);
-        color: var(--text-primary);
-        text-decoration: none;
-        border-radius: 10px;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        border: 2px solid var(--border-color);
-    }
-
-    .back-button:hover {
-        background: var(--text-primary);
-        color: var(--white);
-        transform: translateX(-3px);
-    }
-
-    /* Animations */
-    @keyframes fadeInDown {
-        from { opacity: 0; transform: translateY(-20px); }
-        to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeInUp {
-        from { opacity: 0; transform: translateY(20px); }
-        to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeInRight {
-        from { opacity: 0; transform: translateX(20px); }
-        to   { opacity: 1; transform: translateX(0); }
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-        .form-body { padding: 1.5rem; }
-        .form-header h1 { font-size: 1.8rem; }
-        .form-actions { flex-direction: column; }
-        .btn { width: 100%; justify-content: center; }
-        .header-nav { flex-direction: column-reverse; }
-        .back-button { width: 100%; justify-content: center; }
-    }
-
-    @media (max-width: 480px) {
-        .form-header h1 { font-size: 1.4rem; }
-        .form-body { padding: 1rem; }
-        .btn { font-size: 0.85rem; padding: 0.7rem 1.2rem; }
-    }
-</style>
-
-<div class="about-form-container">
-    <div class="container-fluid">
-        <!-- Header Navigation -->
-        <div class="header-nav">
-            <div class="form-header">
-                <h1>
-                    <i class="fas fa-{{ isset($about) ? 'edit' : 'plus-circle' }}"></i>
-                    {{ isset($about) ? 'Edit About Section' : 'Create About Section' }}
-                </h1>
-                <p>{{ isset($about) ? 'Update your about section details' : 'Add information about your company' }}</p>
-            </div>
-            <a href="{{ route('about.index') }}" class="back-button">
-                <i class="fas fa-arrow-left"></i> Back to About
+<div class="container-fluid">
+<div class="row">
+    <div class="col-12">
+        <div class="page-title-box mb-3 d-sm-flex align-items-center justify-content-between">
+            <h4 class="mb-0 font-size-18">Edit About Section</h4>
+            <a href="{{ route('about.index') }}" class="btn btn-secondary">
+                <x-tabler-arrow-left class="me-1" /> Back to About
             </a>
         </div>
+    </div>
+</div>
 
-        <!-- Form Layout -->
-        <div class="row">
-            <!-- Main Form -->
-            <div class="col-lg-8">
-                <div class="form-card">
-                    <div class="form-body">
-                        <form action="{{ isset($about) ? route('about.update', $about->id) : route('about.store') }}"
-                              method="POST"
-                              enctype="multipart/form-data"
-                              id="aboutForm">
-                            @csrf
-                            @if (isset($about))
-                                @method('PUT')
-                            @endif
+<form action="{{ route('about.update', $about->id) }}" method="POST" enctype="multipart/form-data">
+    @csrf
+    @method('PUT')
 
-                            <!-- Title Field -->
-                            <div class="form-group">
-                                <label for="title">
-                                    <i class="fas fa-heading"></i> Title
-                                    <span class="required-star">*</span>
-                                </label>
-                                <input type="text"
-                                       class="form-control @error('title') is-invalid @enderror"
-                                       id="title"
-                                       name="title"
-                                       placeholder="e.g., Who We Are"
-                                       value="{{ old('title', $about->title ?? '') }}"
-                                       required>
-                                @error('title')
-                                    <div class="invalid-feedback">
-                                        <i class="fas fa-exclamation-circle"></i> {{ $message }}
-                                    </div>
-                                @enderror
-                                <span class="form-text">The main heading for your about section</span>
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="form-card mb-4">
+                <div class="form-card-header">
+                    <x-tabler-info-circle /> Basic Information
+                </div>
+                <div class="form-card-body">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label-admin">Title <span class="text-danger">*</span></label>
+                            <input type="text" name="title" class="form-control-admin @error('title') is-invalid @enderror" value="{{ old('title', $about->title) }}" placeholder="e.g. Who We Are" required>
+                            @error('title')
+                                <div class="invalid-msg text-danger">{{ $message }}</div>
+                            @enderror
+                            <div class="form-text">Usually "Who We Are"</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label-admin">Subtitle <span class="text-danger">*</span></label>
+                            <input type="text" name="subtitle" class="form-control-admin @error('subtitle') is-invalid @enderror" value="{{ old('subtitle', $about->subtitle) }}" placeholder="e.g. What We Do" required>
+                            @error('subtitle')
+                                <div class="invalid-msg text-danger">{{ $message }}</div>
+                            @enderror
+                            <div class="form-text">Often "What We Do"</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label-admin">Description <span class="text-danger">*</span></label>
+                            <textarea name="description" class="form-control-admin ckeditor-classic @error('description') is-invalid @enderror" rows="5" required>{{ old('description', $about->description) }}</textarea>
+                            @error('description')
+                                <div class="invalid-msg text-danger">{{ $message }}</div>
+                            @enderror
+                            <div class="form-text">Share your company's story, mission, or vision here.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="form-card mb-4">
+                <div class="form-card-header">
+                    <x-tabler-photo /> Image
+                </div>
+                <div class="form-card-body">
+                    <div class="mb-3">
+                        <label class="form-label-admin">Main Image <small class="text-muted">(Leave empty to keep current)</small></label>
+                        <div class="drop-zone drop-zone--single" id="imageDropZone">
+                            <input type="file" name="image" class="drop-zone__input" accept="image/*" id="imageInput">
+                            <div class="drop-zone__inner">
+                                <div class="drop-zone__icon"><x-tabler-cloud-upload /></div>
+                                <p class="drop-zone__text">Drag & drop image here</p>
+                                <p class="drop-zone__sub">or</p>
+                                <label for="imageInput" class="drop-zone__btn">Browse File</label>
                             </div>
-
-                            <!-- Subtitle Field -->
-                            <div class="form-group">
-                                <label for="subtitle">
-                                    <i class="fas fa-quote-right"></i> Subtitle
-                                    <span class="required-star">*</span>
-                                </label>
-                                <input type="text"
-                                       class="form-control @error('subtitle') is-invalid @enderror"
-                                       id="subtitle"
-                                       name="subtitle"
-                                       placeholder="e.g., What We Do"
-                                       value="{{ old('subtitle', $about->subtitle ?? '') }}"
-                                       required>
-                                @error('subtitle')
-                                    <div class="invalid-feedback">
-                                        <i class="fas fa-exclamation-circle"></i> {{ $message }}
-                                    </div>
-                                @enderror
-                                <span class="form-text">Secondary heading (shown in green highlight)</span>
-                            </div>
-
-                            <!-- Image Field -->
-                            <div class="form-group">
-                                <label for="image">
-                                    <i class="fas fa-image"></i> Image
-                                    <span class="required-star">{{ isset($about) ? '' : '*' }}</span>
-                                    @if(isset($about))
-                                        <span class="form-text" style="margin-left: auto;">(Leave empty to keep current)</span>
-                                    @endif
-                                </label>
-                                <div class="custom-file">
-                                    <input type="file"
-                                           class="custom-file-input @error('image') is-invalid @enderror"
-                                           id="image"
-                                           name="image"
-                                           accept="image/*"
-                                           {{ isset($about) ? '' : 'required' }}>
-                                    <label class="custom-file-label" for="image">
-                                        Click to upload or drag and drop
-                                    </label>
-                                </div>
-                                @error('image')
-                                    <div class="invalid-feedback">
-                                        <i class="fas fa-exclamation-circle"></i> {{ $message }}
-                                    </div>
-                                @enderror
-                                <span class="form-text">Supported: JPEG, PNG, GIF, WebP • Max size: 5MB</span>
-
-                                <!-- Current Image Preview -->
-                                @if (isset($about) && $about->image)
-                                    <div class="image-preview-container">
-                                        <div class="image-preview-label">
-                                            <i class="fas fa-check-circle"></i> Current Image
-                                        </div>
-                                        <img src="{{ asset($about->image) }}"
-                                             alt="{{ $about->title }}"
-                                             class="preview-image">
-                                    </div>
-                                @endif
-
-                                <!-- New Image Preview -->
-                                <div id="imagePreview" class="image-preview-container" style="display: none;">
-                                    <div class="image-preview-label">
-                                        <i class="fas fa-sparkles"></i> Preview
-                                    </div>
-                                    <img id="previewImg" src="" alt="Preview" class="preview-image">
-                                </div>
-                            </div>
-
-                            <!-- Description Field -->
-                            <div class="form-group">
-                                <label><i class="fas fa-align-left"></i> Description</label>
-                                <textarea name="description" class="form-control" style="height: 120px;"
-                                          placeholder="Brief description...">{{ old('description', $about->description ?? '') }}</textarea>
-                                @error('description')
-                                    <div class="invalid-feedback">
-                                        <i class="fas fa-exclamation-circle"></i> {{ $message }}
-                                    </div>
-                                @enderror
-                                <span class="form-text">Use multiple paragraphs. Separate with line breaks.</span>
-                            </div>
-
-                            <!-- Active Status Field -->
-                            <div class="form-group">
-                                <input type="checkbox"
-                                       class="custom-control-input"
-                                       id="is_active"
-                                       name="is_active"
-                                       value="1"
-                                       {{ old('is_active', $about->is_active ?? true) ? 'checked' : '' }}>
-                                <label class="custom-control-label" for="is_active">
-                                    <i class="fas fa-check-circle"></i> Active (Show on website)
-                                </label>
-                                <span class="form-text">Only active sections will be displayed on your website</span>
-                            </div>
-
-                            <!-- Form Actions -->
-                            <div class="form-actions">
-                                <button type="submit" class="btn btn-primary">
-                                    <i class="fas fa-save"></i>
-                                    {{ isset($about) ? 'Update About' : 'Create About' }}
-                                </button>
-                                <a href="{{ route('about.index') }}" class="btn btn-secondary">
-                                    <i class="fas fa-times"></i> Cancel
-                                </a>
-                            </div>
-                        </form>
+                        </div>
+                        <img id="imagePreview" src="{{ asset('storage/' . $about->image) }}" alt="Preview" class="img-fluid rounded mt-2" style="max-height: 200px;">
+                        @error('image')
+                            <div class="text-danger mt-1" style="font-size:0.8rem">{{ $message }}</div>
+                        @enderror
+                        <div class="form-text mt-2">Use professional photos (600x600px).</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Sidebar -->
-            <div class="col-lg-4 form-sidebar">
-                <!-- Quick Tips -->
-                <div class="sidebar-card">
-                    <div class="sidebar-card-header">
-                        <i class="fas fa-lightbulb"></i> Quick Tips
-                    </div>
-                    <div class="sidebar-card-body">
-                        <ul>
-                            <li><strong>Title:</strong> Usually "Who We Are"</li>
-                            <li><strong>Subtitle:</strong> Often "What We Do"</li>
-                            <li><strong>Image:</strong> Use professional photos (600×600px)</li>
-                            <li><strong>Active:</strong> Inactive sections won't show</li>
-                        </ul>
-                    </div>
+            <div class="form-card mb-4">
+                <div class="form-card-header">
+                    <x-tabler-settings /> Status & Publish
                 </div>
+                <div class="form-card-body">
+                    <div class="mb-3">
+                        <div class="form-check form-switch mt-2">
+                            <input class="form-check-input" type="checkbox" name="is_active" value="1" id="isActive" {{ old('is_active', $about->is_active) ? 'checked' : '' }}>
+                            <label class="form-check-label ms-2" for="isActive">Published</label>
+                        </div>
+                    </div>
 
-                <!-- Required Fields -->
-                <div class="sidebar-card">
-                    <div class="sidebar-card-header">
-                        <i class="fas fa-star"></i> Required Fields
-                    </div>
-                    <div class="sidebar-card-body">
-                        <div style="margin-bottom: 1rem;">
-                            <span class="sidebar-badge">*</span>
-                            <strong>Title</strong> — Main heading
-                        </div>
-                        <div style="margin-bottom: 1rem;">
-                            <span class="sidebar-badge">*</span>
-                            <strong>Subtitle</strong> — Secondary heading
-                        </div>
-                        <div style="margin-bottom: 1rem;">
-                            <span class="sidebar-badge">*</span>
-                            <strong>Image</strong> — About image
-                        </div>
-                        <div>
-                            <span class="sidebar-badge">*</span>
-                            <strong>Description</strong> — Main content
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Image Recommendations -->
-                <div class="sidebar-card">
-                    <div class="sidebar-card-header">
-                        <i class="fas fa-ruler"></i> Image Recommendations
-                    </div>
-                    <div class="sidebar-card-body">
-                        <div style="margin-bottom: 1rem;">
-                            <strong>Recommended:</strong><br>
-                            <code style="background: var(--border-color); padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.85rem;">600 × 600px</code>
-                        </div>
-                        <div>
-                            <strong>Aspect Ratio:</strong><br>
-                            <code style="background: var(--border-color); padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.85rem;">1:1 (Square)</code>
-                        </div>
+                    <div class="d-flex justify-content-end mt-4">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <x-tabler-device-floppy class="me-1" /> Update About Section
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</form>
 </div>
-
-<!-- Scripts -->
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const imageInput = document.getElementById('image');
-        const imagePreview = document.getElementById('imagePreview');
-        const previewImg = document.getElementById('previewImg');
-        const customFileLabel = document.querySelector('.custom-file-label');
-
-        // Image preview on selection
-        imageInput.addEventListener('change', function(e) {
-            const fileName = this.files[0]?.name || 'Click to upload or drag and drop';
-            customFileLabel.textContent = fileName;
-
-            if (this.files && this.files[0]) {
-                const reader = new FileReader();
-                reader.onload = function(event) {
-                    previewImg.src = event.target.result;
-                    imagePreview.style.display = 'block';
-                };
-                reader.readAsDataURL(this.files[0]);
-            }
-        });
-
-        // Drag and drop
-        const customFile = document.querySelector('.custom-file');
-        customFile.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            customFile.style.borderColor = 'var(--primary)';
-            customFile.style.background = 'rgba(0, 102, 204, 0.05)';
-        });
-
-        customFile.addEventListener('dragleave', () => {
-            customFile.style.borderColor = 'var(--primary)';
-            customFile.style.background = 'linear-gradient(135deg, rgba(0, 102, 204, 0.05) 0%, rgba(0, 212, 255, 0.05) 100%)';
-        });
-
-        customFile.addEventListener('drop', (e) => {
-            e.preventDefault();
-            imageInput.files = e.dataTransfer.files;
-            imageInput.dispatchEvent(new Event('change'));
-        });
-
-        // Form validation
-        document.getElementById('aboutForm').addEventListener('submit', function(e) {
-            if (!this.checkValidity()) {
-                e.preventDefault();
-                e.stopPropagation();
-            }
-            this.classList.add('was-validated');
-        });
-    });
-</script>
-
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const fileInput = document.getElementById('imageInput');
+    const preview = document.getElementById('imagePreview');
+    
+    fileInput?.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                preview.classList.remove('d-none');
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+});
+</script>
+@endpush
+
+
+@push('styles')
+        <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">
+        <style>
+            /* ── Form Card ── */
+            .form-card {
+                background: var(--surface);
+                border: 2px solid var(--border);
+                border-radius: 16px;
+                overflow: hidden;
+            }
+
+            .form-card-header {
+                padding: 1rem 1.5rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                font-size: 0.95rem;
+                background: linear-gradient(90deg, rgba(15, 90, 158, 0.07), transparent);
+                border-bottom: 2px solid var(--border);
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+            }
+
+            .form-card-header i {
+                color: var(--primary);
+            }
+
+            .form-card-body {
+                padding: 1.5rem;
+            }
+
+            /* ── Form Controls ── */
+            .form-label-admin {
+                font-size: 0.84rem;
+                font-weight: 600;
+                color: var(--text-secondary);
+                margin-bottom: 0.4rem;
+                display: block;
+            }
+
+            .req {
+                color: var(--danger);
+            }
+
+            .form-control-admin {
+                width: 100%;
+                padding: 0.65rem 1rem;
+                border: 2px solid var(--border);
+                border-radius: 10px;
+                background: var(--surface-light);
+                color: var(--text-primary);
+                font-size: 0.9rem;
+                transition: all 0.2s;
+                outline: none;
+                font-family: inherit;
+            }
+
+            .form-control-admin:focus {
+                border-color: var(--primary);
+                box-shadow: 0 0 0 3px rgba(15, 90, 158, 0.12);
+                background: white;
+            }
+
+            .invalid-msg {
+                font-size: 0.8rem;
+                color: var(--danger);
+                margin-top: 0.3rem;
+            }
+
+            .form-control-admin.is-invalid {
+                border-color: var(--danger);
+            }
+
+            select.form-control-admin {
+                cursor: pointer;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230F5A9E' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+                background-repeat: no-repeat;
+                background-position: right 0.9rem center;
+                padding-right: 2.5rem;
+                -webkit-appearance: none;
+                -moz-appearance: none;
+                appearance: none;
+            }
+
+            /* ── Toggle ── */
+            .toggle-switch {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                cursor: pointer;
+            }
+
+            .toggle-switch input {
+                display: none;
+            }
+
+            .toggle-slider {
+                width: 44px;
+                height: 24px;
+                background: #d1d5db;
+                border-radius: 12px;
+                position: relative;
+                transition: background 0.3s;
+                flex-shrink: 0;
+            }
+
+            .toggle-slider::after {
+                content: '';
+                width: 18px;
+                height: 18px;
+                background: white;
+                border-radius: 50%;
+                position: absolute;
+                top: 3px;
+                left: 3px;
+                transition: transform 0.3s;
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+            }
+
+            .toggle-switch input:checked~.toggle-slider {
+                background: var(--primary);
+            }
+
+            .toggle-switch input:checked~.toggle-slider::after {
+                transform: translateX(20px);
+            }
+
+            .toggle-label {
+                font-size: 0.9rem;
+                font-weight: 600;
+                color: var(--text-primary);
+            }
+
+            /* ── Badge ── */
+            .badge-count {
+                font-size: 0.75rem;
+                background: rgba(15, 90, 158, 0.12);
+                color: var(--primary);
+                padding: 0.2rem 0.6rem;
+                border-radius: 20px;
+                font-weight: 600;
+            }
+
+            /* ════════════════════════════════════════
+                           DROP ZONE — universal
+                        ════════════════════════════════════════ */
+            .drop-zone {
+                position: relative;
+                border: 2px dashed rgba(15, 90, 158, 0.35);
+                border-radius: 14px;
+                background: rgba(15, 90, 158, 0.03);
+                transition: border-color 0.25s, background 0.25s;
+                overflow: hidden;
+            }
+
+            .drop-zone.is-dragover {
+                border-color: var(--primary);
+                background: rgba(15, 90, 158, 0.09);
+                box-shadow: 0 0 0 4px rgba(15, 90, 158, 0.08);
+            }
+
+            .drop-zone__input {
+                display: none !important;
+            }
+
+            /* Inner layout */
+            .drop-zone__inner {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 0.35rem;
+                padding: 2.5rem 1rem;
+                text-align: center;
+            }
+
+            .drop-zone__inner--pdf {
+                padding: 1.25rem 1rem;
+            }
+
+            .drop-zone__icon {
+                width: 44px;
+                height: 44px;
+                border-radius: 10px;
+                background: rgba(15, 90, 158, 0.1);
+                border: 2px solid rgba(15, 90, 158, 0.2);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.25rem;
+                color: var(--primary);
+                margin: 0 auto 0.5rem auto;
+                transition: transform 0.2s;
+            }
+
+            .drop-zone.is-dragover .drop-zone__icon {
+                transform: scale(1.12);
+            }
+
+            .drop-zone__icon--pdf {
+                width: 44px;
+                height: 44px;
+                font-size: 1.2rem;
+                border-radius: 10px;
+            }
+
+            .drop-zone__text {
+                font-size: 0.9rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                margin: 0;
+            }
+
+            .drop-zone__sub {
+                font-size: 0.78rem;
+                color: var(--text-muted);
+                margin: 0;
+            }
+
+            .drop-zone__hint {
+                font-size: 0.75rem;
+                color: var(--text-muted);
+                margin: 0;
+            }
+
+            /* Browse button */
+            .drop-zone__btn {
+                display: inline-flex;
+                align-items: center;
+                padding: 0.5rem 1.2rem;
+                background: var(--primary);
+                color: white !important;
+                border-radius: 8px;
+                font-size: 0.82rem;
+                font-weight: 700;
+                cursor: pointer;
+                transition: opacity 0.2s;
+                border: none;
+                text-decoration: none;
+            }
+
+            .drop-zone__btn:hover {
+                opacity: 0.88;
+            }
+
+            .drop-zone__btn--sm {
+                padding: 0.35rem 0.9rem;
+                font-size: 0.78rem;
+            }
+
+            /* ── Single image preview ── */
+            .drop-zone--single .drop-zone__preview {
+                position: relative;
+                width: 100%;
+            }
+
+            .drop-zone--single .drop-zone__preview img {
+                width: 100%;
+                max-height: 200px;
+                object-fit: cover;
+                display: block;
+            }
+
+            .drop-zone__clear {
+                position: absolute;
+                top: 8px;
+                right: 8px;
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+                background: rgba(239, 68, 68, 0.9);
+                color: white;
+                border: none;
+                cursor: pointer;
+                font-size: 0.7rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: background 0.2s;
+            }
+
+            .drop-zone__clear:hover {
+                background: var(--danger);
+            }
+
+            /* ── PDF info row ── */
+            .drop-zone__pdf-info {
+                display: flex;
+                align-items: center;
+                gap: 0.7rem;
+                padding: 0.75rem 1rem;
+                background: rgba(15, 90, 158, 0.06);
+                border-top: 2px dashed rgba(15, 90, 158, 0.2);
+            }
+
+            .pdf-info-icon {
+                font-size: 1.6rem;
+                color: #e74c3c;
+                flex-shrink: 0;
+            }
+
+            .pdf-info-body {
+                flex: 1;
+                overflow: hidden;
+            }
+
+            .pdf-info-name {
+                display: block;
+                font-size: 0.82rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .pdf-info-size {
+                display: block;
+                font-size: 0.72rem;
+                color: var(--text-muted);
+                margin-top: 1px;
+            }
+
+            .drop-zone__clear--pdf {
+                position: static;
+                width: 26px;
+                height: 26px;
+                border-radius: 7px;
+                background: rgba(239, 68, 68, 0.12);
+                color: var(--danger);
+                border: none;
+                cursor: pointer;
+                font-size: 0.7rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                transition: background 0.2s;
+            }
+
+            .drop-zone__clear--pdf:hover {
+                background: rgba(239, 68, 68, 0.25);
+            }
+
+            /* ── Multi image preview grid ── */
+            .img-preview-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                gap: 0.6rem;
+            }
+
+            .img-preview-item {
+                position: relative;
+                border-radius: 10px;
+                overflow: hidden;
+                border: 2px solid var(--border);
+                aspect-ratio: 1;
+                background: var(--surface-light);
+            }
+
+            .img-preview-item img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+
+            .img-preview-remove {
+                position: absolute;
+                top: 4px;
+                right: 4px;
+                width: 22px;
+                height: 22px;
+                border-radius: 50%;
+                background: rgba(239, 68, 68, 0.85);
+                color: white;
+                border: none;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.6rem;
+                cursor: pointer;
+                transition: background 0.2s;
+            }
+
+            .img-preview-remove:hover {
+                background: var(--danger);
+            }
+
+            .img-preview-num {
+                position: absolute;
+                bottom: 4px;
+                left: 4px;
+                font-size: 0.65rem;
+                font-weight: 700;
+                background: rgba(0, 0, 0, 0.55);
+                color: white;
+                padding: 1px 5px;
+                border-radius: 4px;
+            }
+
+            /* ── Quill ── */
+            .quill-wrapper {
+                border: 2px solid var(--border);
+                border-radius: 10px;
+                overflow: hidden;
+                transition: border-color 0.2s;
+            }
+
+            .quill-wrapper:focus-within {
+                border-color: var(--primary);
+                box-shadow: 0 0 0 3px rgba(15, 90, 158, 0.12);
+            }
+
+            .quill-wrapper .ql-toolbar {
+                border: none !important;
+                border-bottom: 2px solid var(--border) !important;
+                background: rgba(15, 90, 158, 0.04);
+            }
+
+            .quill-wrapper .ql-container {
+                border: none !important;
+                font-family: inherit;
+                font-size: 0.9rem;
+            }
+
+            .quill-wrapper .ql-editor {
+                min-height: 220px;
+                padding: 0.85rem 1rem;
+            }
+
+            .quill-wrapper .ql-editor.ql-blank::before {
+                color: var(--text-muted);
+                font-style: normal;
+            }
+
+            /* ── Amenities ── */
+            .sortable-selected-wrap {
+                display: flex;
+                flex-direction: column;
+                gap: 0.45rem;
+            }
+
+            .sel-amenity-row {
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                padding: 0.55rem 0.75rem;
+                background: rgba(15, 90, 158, 0.08);
+                border: 2px solid rgba(15, 90, 158, 0.28);
+                border-radius: 10px;
+                transition: all 0.2s;
+            }
+
+            .sel-amenity-row:hover {
+                border-color: var(--primary);
+                background: rgba(15, 90, 158, 0.13);
+            }
+
+            .drag-handle {
+                cursor: grab;
+                color: var(--text-muted);
+                font-size: 0.9rem;
+                flex-shrink: 0;
+            }
+
+            .drag-handle:active {
+                cursor: grabbing;
+            }
+
+            .sel-icon {
+                width: 30px;
+                height: 30px;
+                border-radius: 7px;
+                border: 1.5px solid rgba(15, 90, 158, 0.2);
+                background: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                flex-shrink: 0;
+            }
+
+            .sel-icon img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+
+            .sel-icon i {
+                color: var(--primary);
+                font-size: 0.85rem;
+            }
+
+            .sel-title {
+                flex: 1;
+                font-size: 0.875rem;
+                font-weight: 600;
+                color: var(--primary);
+            }
+
+            .sel-pos {
+                font-size: 0.7rem;
+                color: var(--text-muted);
+                background: rgba(0, 0, 0, 0.06);
+                border-radius: 5px;
+                padding: 0.1rem 0.45rem;
+                font-weight: 700;
+                flex-shrink: 0;
+            }
+
+            .sel-remove {
+                width: 26px;
+                height: 26px;
+                border-radius: 7px;
+                border: none;
+                background: rgba(239, 68, 68, 0.1);
+                color: var(--danger);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                font-size: 0.75rem;
+                flex-shrink: 0;
+                transition: background 0.2s;
+            }
+
+            .sel-remove:hover {
+                background: rgba(239, 68, 68, 0.22);
+            }
+
+            .sortable-ghost {
+                opacity: 0.35;
+            }
+
+            .picker-divider {
+                border: none;
+                border-top: 2px dashed var(--border);
+            }
+
+            .amenity-checkbox-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+                gap: 0.5rem;
+                max-height: 280px;
+                overflow-y: auto;
+                padding: 0.2rem;
+            }
+
+            .amenity-check-card {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 0.35rem;
+                padding: 0.65rem 0.4rem;
+                border: 2px solid var(--border);
+                border-radius: 12px;
+                cursor: pointer;
+                background: var(--surface-light);
+                transition: all 0.2s;
+                text-align: center;
+                user-select: none;
+            }
+
+            .amenity-check-card:hover {
+                border-color: rgba(15, 90, 158, 0.4);
+                background: rgba(15, 90, 158, 0.04);
+            }
+
+            .amenity-check-card.checked {
+                border-color: var(--primary);
+                background: rgba(15, 90, 158, 0.1);
+                opacity: 0.6;
+            }
+
+            .amenity-check-icon {
+                width: 38px;
+                height: 38px;
+                border-radius: 9px;
+                background: rgba(15, 90, 158, 0.08);
+                border: 2px solid var(--border);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                flex-shrink: 0;
+                transition: border-color 0.2s;
+            }
+
+            .amenity-check-card.checked .amenity-check-icon {
+                border-color: var(--primary);
+            }
+
+            .amenity-check-icon img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+
+            .amenity-check-icon i {
+                color: var(--text-muted);
+                font-size: 1rem;
+            }
+
+            .amenity-check-title {
+                font-size: 0.76rem;
+                font-weight: 600;
+                color: var(--text-secondary);
+                line-height: 1.3;
+            }
+
+            .amenity-check-card.checked .amenity-check-title {
+                color: var(--primary);
+            }
+
+            .amenity-check-tick {
+                position: absolute;
+                top: 4px;
+                right: 4px;
+                width: 17px;
+                height: 17px;
+                border-radius: 50%;
+                background: var(--primary);
+                color: white;
+                font-size: 0.5rem;
+                display: none;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .amenity-check-card.checked .amenity-check-tick {
+                display: flex;
+            }
+
+            .amenity-check-card.hidden-by-search {
+                display: none;
+            }
+        </style>
+    @endpush

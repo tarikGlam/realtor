@@ -4,15 +4,16 @@
 
 @section('content')
 
-    <div class="page-header">
-        <div class="header-content">
-            <h1><i class="fas fa-edit me-2" style="color:var(--primary)"></i>Edit Project</h1>
-            <p>Update the details of <strong>{{ $project->title }}</strong></p>
+<div class="row">
+    <div class="col-12">
+        <div class="page-title-box mb-3 d-sm-flex align-items-center justify-content-between">
+            <h4 class="mb-0 font-size-18">Edit Project</h4>
+            <a href="{{ route('projects.index') }}" class="btn btn-secondary">
+                <x-tabler-arrow-left class="me-1" /> Back
+            </a>
         </div>
-        <a href="{{ route('projects.index') }}" class="btn btn-secondary">
-            <i class="fas fa-arrow-left"></i> Back
-        </a>
     </div>
+</div>
 
     <form action="{{ route('projects.update', $project->id) }}" method="POST" enctype="multipart/form-data" id="projectForm">
         @csrf
@@ -26,7 +27,7 @@
                 {{-- Basic Info --}}
                 <div class="form-card mb-4">
                     <div class="form-card-header">
-                        <i class="fas fa-info-circle"></i> Basic Information
+                        <x-tabler-info-circle /> Basic Information
                     </div>
                     <div class="form-card-body">
                         <div class="row g-3">
@@ -95,7 +96,7 @@
 
                 {{-- SEO Fields --}}
                 <div class="form-card mb-4">
-                    <div class="form-card-header"><i class="fas fa-search"></i> SEO Settings</div>
+                    <div class="form-card-header"><x-tabler-search /> SEO Settings</div>
                     <div class="form-card-body">
                         <div class="mb-3">
                             <label class="form-label-admin">Meta Title</label>
@@ -115,7 +116,7 @@
                 {{-- Specs --}}
                 <div class="form-card mb-4">
                     <div class="form-card-header">
-                        <i class="fas fa-ruler-combined"></i> Specifications
+                        <x-tabler-ruler-3 /> Specifications
                     </div>
                     <div class="form-card-body">
                         <div class="row g-3">
@@ -185,7 +186,7 @@
                 {{-- Amenities --}}
                 <div class="form-card mb-4">
                     <div class="form-card-header">
-                        <i class="fas fa-th-list"></i> Amenities
+                        <x-tabler-list /> Amenities
                         <span class="ms-auto badge-count" id="amenityCount">0 selected</span>
                     </div>
                     <div class="form-card-body">
@@ -200,7 +201,7 @@
 
                             <div id="selectedAmenityList" style="display:none;" class="mb-3">
                                 <p class="form-label-admin mb-2">
-                                    <i class="fas fa-grip-vertical me-1" style="color:var(--primary)"></i>
+                                    <x-tabler-grip-vertical class="me-1" />
                                     Selected — drag to reorder:
                                 </p>
                                 <div id="sortableSelected" class="sortable-selected-wrap"></div>
@@ -221,17 +222,17 @@
                                             @if ($tpl->icon)
                                                 <img src="{{ asset($tpl->icon) }}" alt="{{ $tpl->title }}">
                                             @else
-                                                <i class="fas fa-star"></i>
+                                                <x-tabler-star />
                                             @endif
                                         </div>
                                         <span class="amenity-check-title">{{ $tpl->title }}</span>
-                                        <div class="amenity-check-tick"><i class="fas fa-check"></i></div>
+                                        <div class="amenity-check-tick"><x-tabler-check /></div>
                                     </div>
                                 @endforeach
                             </div>
                         @else
                             <div class="text-center py-4 text-muted">
-                                <i class="fas fa-inbox" style="font-size:2rem; opacity:0.3;"></i>
+                                <x-tabler-inbox />
                                 <p class="mt-2 mb-0" style="font-size:0.85rem;">
                                     No amenity templates found.
                                     <a href="{{ route('amenities.index') }}" class="text-primary">Add templates
@@ -245,7 +246,7 @@
                 {{-- Dynamic Features (Tabs) --}}
                 <div class="form-card mb-4">
                     <div class="form-card-header">
-                        <i class="fas fa-layer-group"></i> Dynamic Features
+                        <x-tabler-layers-difference /> Dynamic Features
                     </div>
                     <div class="form-card-body p-0">
                         <ul class="nav nav-tabs admin-tabs" id="dynamicFeaturesTab" role="tablist" style="padding: 0 1.5rem; border-bottom: 2px solid var(--border); background: rgba(15,90,158,0.02);">
@@ -277,13 +278,13 @@
                                                     <input type="text" name="specifications[{{$index}}][value]" class="form-control-admin" placeholder="Value (e.g. RCC Frame)" value="{{ $spec->value }}">
                                                 </div>
                                                 <div class="col-1 text-end">
-                                                    <button type="button" class="btn btn-sm btn-outline-danger remove-row" style="padding: 0.65rem;"><i class="fas fa-trash"></i></button>
+                                                    <button type="button" class="btn btn-sm btn-outline-danger remove-row" style="padding: 0.65rem;"><x-tabler-trash /></button>
                                                 </div>
                                             </div>
                                         @endforeach
                                     @endif
                                 </div>
-                                <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="addSpecRow()"><i class="fas fa-plus"></i> Add Specification</button>
+                                <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="addSpecRow()"><x-tabler-plus /> Add Specification</button>
                             </div>
                             
                             {{-- Approvals Tab --}}
@@ -303,13 +304,13 @@
                                                     @endif
                                                 </div>
                                                 <div class="col-1 text-end">
-                                                    <button type="button" class="btn btn-sm btn-outline-danger remove-row" style="padding: 0.65rem;"><i class="fas fa-trash"></i></button>
+                                                    <button type="button" class="btn btn-sm btn-outline-danger remove-row" style="padding: 0.65rem;"><x-tabler-trash /></button>
                                                 </div>
                                             </div>
                                         @endforeach
                                     @endif
                                 </div>
-                                <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="addApprovalRow()"><i class="fas fa-plus"></i> Add Approval</button>
+                                <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="addApprovalRow()"><x-tabler-plus /> Add Approval</button>
                             </div>
                             
                             {{-- Nearby Places Tab --}}
@@ -328,13 +329,13 @@
                                                     <input type="text" name="nearby_places[{{$index}}][distance]" class="form-control-admin" placeholder="Distance (e.g. 2km)" value="{{ $place->distance }}">
                                                 </div>
                                                 <div class="col-1 text-end">
-                                                    <button type="button" class="btn btn-sm btn-outline-danger remove-row" style="padding: 0.65rem;"><i class="fas fa-trash"></i></button>
+                                                    <button type="button" class="btn btn-sm btn-outline-danger remove-row" style="padding: 0.65rem;"><x-tabler-trash /></button>
                                                 </div>
                                             </div>
                                         @endforeach
                                     @endif
                                 </div>
-                                <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="addNearbyRow()"><i class="fas fa-plus"></i> Add Nearby Place</button>
+                                <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="addNearbyRow()"><x-tabler-plus /> Add Nearby Place</button>
                             </div>
                             
                             {{-- Progress Updates Tab --}}
@@ -343,7 +344,7 @@
                                     @if(isset($project) && $project->progressUpdates->count() > 0)
                                         @foreach($project->progressUpdates as $index => $progress)
                                             <div class="row g-2 mb-3 dynamic-row border p-2 rounded position-relative">
-                                                <button type="button" class="btn btn-sm btn-danger remove-row position-absolute top-0 end-0 m-1" style="width:auto; padding: 0.2rem 0.5rem;"><i class="fas fa-times"></i></button>
+                                                <button type="button" class="btn btn-sm btn-danger remove-row position-absolute top-0 end-0 m-1" style="width:auto; padding: 0.2rem 0.5rem;"><x-tabler-x /></button>
                                                 <div class="col-md-6">
                                                     <label class="form-label-admin">Title</label>
                                                     <input type="text" name="progress_updates[{{$index}}][title]" class="form-control-admin" placeholder="Update Title" value="{{ $progress->title }}">
@@ -368,7 +369,7 @@
                                         @endforeach
                                     @endif
                                 </div>
-                                <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="addProgressRow()"><i class="fas fa-plus"></i> Add Progress Update</button>
+                                <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="addProgressRow()"><x-tabler-plus /> Add Progress Update</button>
                             </div>
                         </div>
                     </div>
@@ -377,7 +378,7 @@
                 {{-- ══════ CURRENT IMAGES ══════ --}}
                 <div class="form-card mb-4">
                     <div class="form-card-header">
-                        <i class="fas fa-image"></i> Current Images
+                        <x-tabler-photo /> Current Images
                         <span class="ms-auto badge-count" id="currentImgCount">0 new</span>
                     </div>
                     <div class="form-card-body">
@@ -391,7 +392,7 @@
                                         <img src="{{ asset($img->path) }}" alt="">
                                         <button type="button" class="existing-img-remove" data-id="{{ $img->id }}"
                                             data-type="current" data-field="delete_current_images[]">
-                                            <i class="fas fa-times"></i>
+                                            <x-tabler-x />
                                         </button>
                                     </div>
                                 @endforeach
@@ -405,11 +406,11 @@
                             <input type="file" name="current_images[]" id="currentImagesInput"
                                 class="drop-zone__input" accept="image/*" multiple>
                             <div class="drop-zone__inner">
-                                <div class="drop-zone__icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                                <div class="drop-zone__icon"><x-tabler-cloud-upload /></div>
                                 <p class="drop-zone__text">Drag & drop images here</p>
                                 <p class="drop-zone__sub">or</p>
                                 <label for="currentImagesInput" class="drop-zone__btn">
-                                    <i class="fas fa-folder-open me-1"></i> Browse Files
+                                    <x-tabler-folder-open class="me-1" /> Browse Files
                                 </label>
                                 <p class="drop-zone__hint">JPG, PNG, WEBP — multiple allowed</p>
                             </div>
@@ -421,7 +422,7 @@
                 {{-- ══════ PROMO IMAGES ══════ --}}
                 <div class="form-card mb-4">
                     <div class="form-card-header">
-                        <i class="fas fa-star"></i> Promo Images
+                        <x-tabler-star /> Promo Images
                         <span class="ms-auto badge-count" id="promoImgCount">0 new</span>
                     </div>
                     <div class="form-card-body">
@@ -434,7 +435,7 @@
                                         <img src="{{ asset($img->path) }}" alt="">
                                         <button type="button" class="existing-img-remove" data-id="{{ $img->id }}"
                                             data-type="promo" data-field="delete_promo_images[]">
-                                            <i class="fas fa-times"></i>
+                                            <x-tabler-x />
                                         </button>
                                     </div>
                                 @endforeach
@@ -448,11 +449,11 @@
                             <input type="file" name="promo_images[]" id="promoImagesInput" class="drop-zone__input"
                                 accept="image/*" multiple>
                             <div class="drop-zone__inner">
-                                <div class="drop-zone__icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                                <div class="drop-zone__icon"><x-tabler-cloud-upload /></div>
                                 <p class="drop-zone__text">Drag & drop images here</p>
                                 <p class="drop-zone__sub">or</p>
                                 <label for="promoImagesInput" class="drop-zone__btn">
-                                    <i class="fas fa-folder-open me-1"></i> Browse Files
+                                    <x-tabler-folder-open class="me-1" /> Browse Files
                                 </label>
                                 <p class="drop-zone__hint">JPG, PNG, WEBP — multiple allowed</p>
                             </div>
@@ -468,7 +469,7 @@
 
                 {{-- Hero Image --}}
                 <div class="form-card mb-4">
-                    <div class="form-card-header"><i class="fas fa-image"></i> Hero Image</div>
+                    <div class="form-card-header"><x-tabler-photo /> Hero Image</div>
                     <div class="form-card-body">
                         <div class="drop-zone drop-zone--single" id="heroZone" data-input="heroImageInput">
                             <input type="file" name="hero_image" id="heroImageInput" class="drop-zone__input"
@@ -480,11 +481,11 @@
                                 @else
                                     <div class="drop-zone__inner" id="heroInner">
                             @endif
-                            <div class="drop-zone__icon"><i class="fas fa-panorama"></i></div>
+                            <div class="drop-zone__icon"><x-tabler-photo /></div>
                             <p class="drop-zone__text">Drag & drop hero image</p>
                             <p class="drop-zone__sub">or</p>
                             <label for="heroImageInput" class="drop-zone__btn">
-                                <i class="fas fa-folder-open me-1"></i> Browse
+                                <x-tabler-folder-open class="me-1" /> Browse
                             </label>
                             <p class="drop-zone__hint">JPG, PNG, WEBP</p>
                         </div>
@@ -495,7 +496,7 @@
                                 alt="Hero Preview">
                             <button type="button" class="drop-zone__clear" data-target="heroImageInput"
                                 data-zone="heroZone" data-inner="heroInner" data-existing-field="delete_hero_image">
-                                <i class="fas fa-times"></i>
+                                <x-tabler-x />
                             </button>
                         </div>
                     </div>
@@ -506,7 +507,7 @@
 
             {{-- Featured Image --}}
             <div class="form-card mb-4">
-                <div class="form-card-header"><i class="fas fa-star"></i> Featured Image</div>
+                <div class="form-card-header"><x-tabler-star /> Featured Image</div>
                 <div class="form-card-body">
                     <div class="drop-zone drop-zone--single" id="featuredZone" data-input="featuredImageInput">
                         <input type="file" name="featured_image" id="featuredImageInput" class="drop-zone__input"
@@ -517,11 +518,11 @@
                             @else
                                 <div class="drop-zone__inner" id="featuredInner">
                         @endif
-                        <div class="drop-zone__icon"><i class="fas fa-image"></i></div>
+                        <div class="drop-zone__icon"><x-tabler-photo /></div>
                         <p class="drop-zone__text">Drag & drop featured image</p>
                         <p class="drop-zone__sub">or</p>
                         <label for="featuredImageInput" class="drop-zone__btn">
-                            <i class="fas fa-folder-open me-1"></i> Browse
+                            <x-tabler-folder-open class="me-1" /> Browse
                         </label>
                         <p class="drop-zone__hint">JPG, PNG, WEBP</p>
                     </div>
@@ -534,7 +535,7 @@
                         <button type="button" class="drop-zone__clear" data-target="featuredImageInput"
                             data-zone="featuredZone" data-inner="featuredInner"
                             data-existing-field="delete_featured_image">
-                            <i class="fas fa-times"></i>
+                            <x-tabler-x />
                         </button>
                     </div>
                 </div>
@@ -544,7 +545,7 @@
 
         {{-- PDFs --}}
         <div class="form-card mb-4">
-            <div class="form-card-header"><i class="fas fa-file-pdf"></i> Documents (PDF)</div>
+            <div class="form-card-header"><x-tabler-file-type-pdf /> Documents (PDF)</div>
             <div class="form-card-body">
 
                 {{-- Floor Plan --}}
@@ -552,13 +553,13 @@
                     <label class="form-label-admin">Floor Plan (PDF)</label>
                     @if ($project->floor_plan)
                         <div class="existing-pdf-row mb-2">
-                            <div class="pdf-info-icon"><i class="fas fa-file-pdf"></i></div>
+                            <div class="pdf-info-icon"><x-tabler-file-type-pdf /></div>
                             <div class="pdf-info-body">
                                 <span class="pdf-info-name">{{ basename($project->floor_plan) }}</span>
                                 <span class="pdf-info-size">Current file</span>
                             </div>
                             <a href="{{ asset($project->floor_plan) }}" target="_blank" class="existing-pdf-view">
-                                <i class="fas fa-eye"></i>
+                                <x-tabler-eye />
                             </a>
                         </div>
                         <p class="form-label-admin" style="font-size:0.75rem; color:var(--text-muted);">
@@ -570,22 +571,22 @@
                             accept=".pdf">
                         <div class="drop-zone__inner drop-zone__inner--pdf">
                             <div class="drop-zone__icon drop-zone__icon--pdf">
-                                <i class="fas fa-file-pdf"></i>
+                                <x-tabler-file-type-pdf />
                             </div>
                             <p class="drop-zone__text">Drag & drop PDF</p>
                             <label for="floorPlanInput" class="drop-zone__btn drop-zone__btn--sm">
-                                <i class="fas fa-folder-open me-1"></i> Browse
+                                <x-tabler-folder-open class="me-1" /> Browse
                             </label>
                         </div>
                         <div class="drop-zone__pdf-info" id="floorPlanInfo" style="display:none;">
-                            <div class="pdf-info-icon"><i class="fas fa-file-pdf"></i></div>
+                            <div class="pdf-info-icon"><x-tabler-file-type-pdf /></div>
                             <div class="pdf-info-body">
                                 <span class="pdf-info-name" id="floorPlanName"></span>
                                 <span class="pdf-info-size" id="floorPlanSize"></span>
                             </div>
                             <button type="button" class="drop-zone__clear drop-zone__clear--pdf"
                                 data-target="floorPlanInput" data-zone="floorPlanZone">
-                                <i class="fas fa-times"></i>
+                                <x-tabler-x />
                             </button>
                         </div>
                     </div>
@@ -596,13 +597,13 @@
                     <label class="form-label-admin">Features (PDF)</label>
                     @if ($project->features)
                         <div class="existing-pdf-row mb-2">
-                            <div class="pdf-info-icon"><i class="fas fa-file-pdf"></i></div>
+                            <div class="pdf-info-icon"><x-tabler-file-type-pdf /></div>
                             <div class="pdf-info-body">
                                 <span class="pdf-info-name">{{ basename($project->features) }}</span>
                                 <span class="pdf-info-size">Current file</span>
                             </div>
                             <a href="{{ asset($project->features) }}" target="_blank" class="existing-pdf-view">
-                                <i class="fas fa-eye"></i>
+                                <x-tabler-eye />
                             </a>
                         </div>
                         <p class="form-label-admin" style="font-size:0.75rem; color:var(--text-muted);">
@@ -614,22 +615,22 @@
                             accept=".pdf">
                         <div class="drop-zone__inner drop-zone__inner--pdf">
                             <div class="drop-zone__icon drop-zone__icon--pdf">
-                                <i class="fas fa-file-pdf"></i>
+                                <x-tabler-file-type-pdf />
                             </div>
                             <p class="drop-zone__text">Drag & drop PDF</p>
                             <label for="featuresInput" class="drop-zone__btn drop-zone__btn--sm">
-                                <i class="fas fa-folder-open me-1"></i> Browse
+                                <x-tabler-folder-open class="me-1" /> Browse
                             </label>
                         </div>
                         <div class="drop-zone__pdf-info" id="featuresInfo" style="display:none;">
-                            <div class="pdf-info-icon"><i class="fas fa-file-pdf"></i></div>
+                            <div class="pdf-info-icon"><x-tabler-file-type-pdf /></div>
                             <div class="pdf-info-body">
                                 <span class="pdf-info-name" id="featuresName"></span>
                                 <span class="pdf-info-size" id="featuresPdfSize"></span>
                             </div>
                             <button type="button" class="drop-zone__clear drop-zone__clear--pdf"
                                 data-target="featuresInput" data-zone="featuresZone">
-                                <i class="fas fa-times"></i>
+                                <x-tabler-x />
                             </button>
                         </div>
                     </div>
@@ -640,7 +641,7 @@
 
         {{-- Settings --}}
         <div class="form-card mb-4">
-            <div class="form-card-header"><i class="fas fa-cog"></i> Settings</div>
+            <div class="form-card-header"><x-tabler-settings /> Settings</div>
             <div class="form-card-body">
                 <label class="toggle-switch">
                     <input type="checkbox" name="is_featured" value="1"
@@ -652,7 +653,7 @@
         </div>
 
         <button type="submit" class="btn btn-primary w-100">
-            <i class="fas fa-save me-2"></i>Update Project
+            <x-tabler-device-floppy class="me-2" />Update Project
         </button>
 
         </div>{{-- /col-lg-4 --}}
@@ -841,17 +842,17 @@
             }
 
             .drop-zone__icon {
-                width: 56px;
-                height: 56px;
-                border-radius: 14px;
+                width: 44px;
+                height: 44px;
+                border-radius: 10px;
                 background: rgba(15, 90, 158, 0.1);
                 border: 2px solid rgba(15, 90, 158, 0.2);
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                font-size: 1.5rem;
+                font-size: 1.25rem;
                 color: var(--primary);
-                margin-bottom: 0.3rem;
+                margin: 0 auto 0.5rem auto;
                 transition: transform 0.2s;
             }
 
@@ -1537,14 +1538,14 @@
                         row.className = 'sel-amenity-row';
                         row.dataset.id = id;
                         var iconHtml = meta.icon ? '<img src="' + meta.icon + '" alt="">' :
-                            '<i class="fas fa-star"></i>';
+                            '<x-tabler-star />';
                         row.innerHTML =
-                            '<span class="drag-handle"><i class="fas fa-grip-vertical"></i></span>' +
+                            '<span class="drag-handle"><x-tabler-grip-vertical /></span>' +
                             '<div class="sel-icon">' + iconHtml + '</div>' +
                             '<span class="sel-title">' + meta.title + '</span>' +
                             '<span class="sel-pos">#' + (index + 1) + '</span>' +
                             '<button type="button" class="sel-remove" data-id="' + id +
-                            '"><i class="fas fa-times"></i></button>';
+                            '"><x-tabler-x /></button>';
                         $sortable.appendChild(row);
                     });
 
@@ -1846,7 +1847,7 @@
                                 item.innerHTML =
                                     '<img src="' + e.target.result + '" alt="">' +
                                     '<button type="button" class="img-preview-remove" data-idx="' + i +
-                                    '"><i class="fas fa-times"></i></button>' +
+                                    '"><x-tabler-x /></button>' +
                                     '<span class="img-preview-num">' + (i + 1) + '</span>' +
                                     '<span class="img-preview-label">New</span>';
                                 item.querySelector('.img-preview-remove').addEventListener('click', function() {
@@ -1914,7 +1915,7 @@
                                 <input type="text" name="specifications[${specIndex}][value]" class="form-control-admin" placeholder="Value (e.g. RCC Frame)" required>
                             </div>
                             <div class="col-1 text-end">
-                                <button type="button" class="btn btn-sm btn-outline-danger remove-row" style="padding: 0.65rem;"><i class="fas fa-trash"></i></button>
+                                <button type="button" class="btn btn-sm btn-outline-danger remove-row" style="padding: 0.65rem;"><x-tabler-trash /></button>
                             </div>
                         </div>
                     `;
@@ -1933,7 +1934,7 @@
                                 <input type="file" name="approvals[${approvalIndex}][logo]" class="form-control-admin" accept="image/*" required>
                             </div>
                             <div class="col-1 text-end">
-                                <button type="button" class="btn btn-sm btn-outline-danger remove-row" style="padding: 0.65rem;"><i class="fas fa-trash"></i></button>
+                                <button type="button" class="btn btn-sm btn-outline-danger remove-row" style="padding: 0.65rem;"><x-tabler-trash /></button>
                             </div>
                         </div>
                     `;
@@ -1955,7 +1956,7 @@
                                 <input type="text" name="nearby_places[${nearbyIndex}][distance]" class="form-control-admin" placeholder="Distance (e.g. 2km)">
                             </div>
                             <div class="col-1 text-end">
-                                <button type="button" class="btn btn-sm btn-outline-danger remove-row" style="padding: 0.65rem;"><i class="fas fa-trash"></i></button>
+                                <button type="button" class="btn btn-sm btn-outline-danger remove-row" style="padding: 0.65rem;"><x-tabler-trash /></button>
                             </div>
                         </div>
                     `;
@@ -1967,7 +1968,7 @@
                 window.addProgressRow = function() {
                     const html = `
                         <div class="row g-2 mb-3 dynamic-row border p-2 rounded position-relative">
-                            <button type="button" class="btn btn-sm btn-danger remove-row position-absolute top-0 end-0 m-1" style="width:auto; padding: 0.2rem 0.5rem;"><i class="fas fa-times"></i></button>
+                            <button type="button" class="btn btn-sm btn-danger remove-row position-absolute top-0 end-0 m-1" style="width:auto; padding: 0.2rem 0.5rem;"><x-tabler-x /></button>
                             <div class="col-md-6">
                                 <label class="form-label-admin">Title <span class="req">*</span></label>
                                 <input type="text" name="progress_updates[${progressIndex}][title]" class="form-control-admin" placeholder="Update Title" required>

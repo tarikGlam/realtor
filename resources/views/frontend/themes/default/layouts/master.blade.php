@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en-US" {!! \App\Models\Setting::getVal('company.rtl') == '1' ? 'dir="rtl"' : '' !!}>
 
 <head>
     <meta charset="UTF-8">
@@ -65,7 +65,119 @@
     <link rel="stylesheet" href="{{ asset('frontend/css/banner-styles.css') }}">
     <link rel="stylesheet" href="{{ asset('frontend/css/iconochive.css') }}">
     <link rel="stylesheet" href="{{ asset('frontend/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('frontend/css/font-awesome.min.css') }}">
+
+    <link rel="stylesheet" href="{{ asset('frontend/css/css2.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/css2-1.css') }}">
+
+    @include('frontend.themes.default.layouts.header-script')
+    {!! setting('scripts.header') !!}
+    @stack('styles')
+
+    @php
+        $themeSetting = \App\Models\ThemeSetting::first();
+        $primaryColor = $themeSetting->primary_color ?? '#008140';
+        $secondaryColor = $themeSetting->secondary_color ?? '#111111';
+        $accentColor = $themeSetting->accent_color ?? '#005a2d';
+        $fontFamily = $themeSetting->font_family ?? "'Poppins', sans-serif";
+        $buttonRadius = $themeSetting->button_radius ?? '4px';
+    @endphp
+    <style>
+        :root {
+            --primary-color: {{ $primaryColor }};
+            --secondary-color: {{ $secondaryColor }};
+            --accent-color: {{ $accentColor }};
+            --font-family: {{ $fontFamily }};
+            --button-radius: {{ $buttonRadius }};
+        }
+        
+        .primary-color, h3.has-mask.primary-color {
+            color: var(--primary-color) !important;
+        }
+        
+        .project-download-btn, .clapat-button {
+            background-color: var(--primary-color) !important;
+            border-radius: var(--button-radius) !important;
+        }
+
+        .project-download-btn:hover {
+            background-color: var(--accent-color) !important;
+        }
+    </style>
+</head>
+
+<body class="hidden hidden-ball load-no-ajax" data-primary-color="{{ $primaryColor }}">
+
+<main>
+
+    {{-- Preloader --}}
+    <div class="preloader-wrap" data-firstline="Stay" data-secondline="Relaxed">
+        <div class="outer">
+            <div class="inner">
+                <div class="trackbar">
+                    <div class="preloader-intro"></div>
+                    <div class="loadbar"></div>
+                </div>
+                <div class="percentage-intro">Loaded</div>
+                <div class="percentage-wrapper">
+                    <div class="percentage" id="percent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-content" class="light-content" data-bgcolor="{{ $pageBgColor ?? '#202020' }}">
+
+        {{-- Header --}}
+        @include('frontend.themes.default.layouts.header')
+
+        {{-- Content --}}
+        @yield('content')
+
+        {{-- Footer --}}
+        @include('frontend.themes.default.layouts.footer')
+
+    </div>
+
+</main>
+
+{{-- UI overlays --}}
+<div class="cd-cover-layer"></div>
+<div id="magic-cursor">
+    <div id="ball">
+        <div id="ball-drag-x"></div>
+        <div id="ball-drag-y"></div>
+        <div id="ball-loader"></div>
+    </div>
+</div>
+
+<div id="clone-image"></div>
+<div id="rotate-device"></div>
+
+{{-- Facebook chat --}}
+<div class="fb-livechat">
+    <div class="ctrlq fb-overlay"></div>
+    <div class="fb-widget">
+        <div class="ctrlq fb-close"></div>
+        <div class="fb-page"
+             data-href="https://www.facebook.com/RanksfcCTG/"
+             data-tabs="messages"
+             data-width="360"
+             data-height="400"
+             data-small-header="true"
+             data-hide-cover="true"
+             data-show-facepile="false">
+        </div>
+    </div>
+
+
+    {{-- Favicon --}}
+    <link rel="shortcut icon" href="{{ setting('branding.favicon') ? asset('storage/'.setting('branding.favicon')) : asset('frontend/favicon.ico') }}" type="image/x-icon">
+
+    {{-- Global CSS --}}
+    <link rel="stylesheet" href="{{ asset('frontend/css/banner-styles.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/iconochive.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/style.css') }}">
+
     <link rel="stylesheet" href="{{ asset('frontend/css/css2.css') }}">
     <link rel="stylesheet" href="{{ asset('frontend/css/css2-1.css') }}">
 
@@ -175,6 +287,8 @@
 @include('frontend.themes.default.layouts.footer-script')
 @stack('scripts')
 {!! setting('scripts.footer') !!}
+
+@include('frontend.components.whatsapp-widget')
 
 </body>
 </html>

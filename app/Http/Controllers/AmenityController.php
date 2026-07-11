@@ -18,10 +18,11 @@ class AmenityController extends Controller
     {
         $request->validate([
             'title' => 'required|string|max:255|unique:amenities,title',
+            'description' => 'nullable|string|max:500',
             'icon'  => 'nullable|image|mimes:png|max:512',
         ]);
 
-        $data = ['title' => $request->title, 'position' => 0];
+        $data = ['title' => $request->title, 'description' => $request->description, 'position' => 0];
 
         if ($request->hasFile('icon')) {
             $data['icon'] = $this->storePublicFile($request->file('icon'), 'project/amenity-icons');
@@ -42,10 +43,11 @@ class AmenityController extends Controller
     {
         $request->validate([
             'title' => 'required|string|max:255|unique:amenities,title,' . $amenity->id,
+            'description' => 'nullable|string|max:500',
             'icon'  => 'nullable|image',
         ]);
 
-        $data = ['title' => $request->title];
+        $data = ['title' => $request->title, 'description' => $request->description];
         if ($request->hasFile('icon')) {
             $this->deletePublicFile($amenity->icon);
             $data['icon'] = $this->storePublicFile($request->file('icon'), 'project/amenity-icons');

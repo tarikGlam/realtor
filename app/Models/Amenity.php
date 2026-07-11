@@ -9,7 +9,7 @@ class Amenity extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'icon', 'position'];
+    protected $fillable = ['title', 'description', 'icon', 'position'];
 
     public function projects()
     {

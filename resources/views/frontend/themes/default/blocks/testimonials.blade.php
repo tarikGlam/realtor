@@ -16,7 +16,7 @@
                 <div class="col-md-4 mb-4">
                     <div class="card h-100 shadow-sm border-0" style="background-color: {{ $settings['card_bg_color'] ?? '#fff' }};">
                         <div class="card-body">
-                            <i class="fa fa-quote-left fa-2x mb-3 text-muted" style="opacity: 0.2;"></i>
+                            <x-tabler-quote class="mb-3 text-muted" />
                             <p class="card-text font-italic text-muted">"{{ $testimonial['quote'] ?? '' }}"</p>
                             <div class="d-flex align-items-center mt-4">
                                 @if(!empty($testimonial['image_id']))

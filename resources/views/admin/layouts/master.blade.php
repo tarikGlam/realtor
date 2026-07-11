@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ config('cms.company_name') }} - @yield('title', 'Dashboard')</title>
 
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
     <link
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
         rel="stylesheet">
@@ -18,6 +18,117 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
     @stack('styles')
+
+    {{-- ============================================================
+         ADMIN DESIGN SYSTEM — consistency layer
+         Matches the Global Settings page as the design reference.
+         All pages inherit these overrides automatically.
+    ============================================================ --}}
+    <style>
+        /* ── Page title ── */
+        .page-title-box h4,
+        .page-title-box h2,
+        .container-main h2.page-heading,
+        .admin-page-title {
+            font-family: 'Inter', sans-serif !important;
+            font-size: 1.5rem !important;   /* matches font-size-18 */
+            font-weight: 600 !important;
+            color: var(--text-primary, #1f2937) !important;
+            margin-bottom: 0.75rem;
+        }
+
+        /* ── Card header ── */
+        .card-header {
+            background-color: #fff !important;
+            border-bottom: 1px solid #f0f0f0 !important;
+            padding: 14px 20px !important;
+            font-family: 'Inter', sans-serif;
+        }
+        .card-header h5 {
+            font-size: 0.95rem !important;
+            font-weight: 600 !important;
+            color: var(--text-primary, #1f2937) !important;
+            margin-bottom: 0 !important;
+        }
+
+        /* ── Labels ── */
+        .form-label {
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--text-primary, #1f2937);
+        }
+
+        /* ── Primary action buttons ──
+           The reference page uses btn-primary for all primary actions.
+           Remap btn-success used as primary (Add / Create / Save)
+           to look identical to btn-primary.                        */
+        .btn-primary,
+        .btn-success.btn-add,
+        .btn-success[href*="create"],
+        .btn-success[href*="add"] {
+            background-color: #3b5de7 !important;
+            border-color: #3b5de7 !important;
+            color: #fff !important;
+        }
+        .btn-primary:hover,
+        .btn-success.btn-add:hover {
+            background-color: #2f4ec9 !important;
+            border-color: #2f4ec9 !important;
+        }
+
+        /* ── Table head ── strip inline gradient, use clean style ── */
+        .table thead th {
+            background-color: #f8f9fa !important;
+            background-image: none !important;
+            color: var(--text-primary, #1f2937) !important;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        /* ── Container consistency ──
+           Pages that use `container my-5` get normalised spacing   */
+        .container-main > .container {
+            max-width: 100% !important;
+            padding-left: 1.5rem !important;
+            padding-right: 1.5rem !important;
+        }
+        .container-main > .container.my-5 {
+            margin-top: 1.5rem !important;
+            margin-bottom: 1.5rem !important;
+        }
+
+        /* ── Page-title row spacing ── */
+        .row.mb-4:has(h2) {
+            margin-bottom: 1.25rem !important;
+        }
+
+        /* ── Alert polish ── */
+        .alert {
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        /* ── Seriff heading override ──
+           Some pages use Playfair Display for h2 with inline styles.
+           This overrides those inline-font-family declarations.     */
+        .container-main h2 {
+            font-family: 'Inter', sans-serif !important;
+            color: var(--text-primary, #1f2937) !important;
+        }
+
+        /* ── Modal header ── */
+        .modal-header {
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .modal-header h5 {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+    </style>
+
 
     <style>
         * {
@@ -612,7 +723,7 @@
             <div class="navbar-left">
                 <button class="navbar-action toggle-sidebar" id="toggleBtn" type="button"
                     aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
-                    <i class="fas fa-bars" aria-hidden="true"></i>
+                    <x-tabler-menu-2 />
                 </button>
                 <div class="toolbar-context">
                     <span>Admin workspace</span>
@@ -621,7 +732,7 @@
             </div>
             <div class="navbar-right">
                 <a class="view-site" href="/" target="_blank" rel="noopener">
-                    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    <x-tabler-external-link />
                     <span>View website</span>
                 </a>
 
@@ -633,7 +744,7 @@
                             <strong>{{ auth()->user()->name ?? 'Admin' }}</strong>
                             <small>Administrator</small>
                         </span>
-                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                        <x-tabler-chevron-down />
                     </button>
                     <div class="dropdown-menu profile" id="profileDropdown">
                         <div class="dropdown-header">Signed in as</div>
@@ -643,11 +754,11 @@
                             <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
                                 {{ auth()->user()->email ?? '' }}</div>
                         </div>
-                        <a href="{{ route('settings.index') }}" class="dropdown-item"><i class="fas fa-sliders"></i> Site settings</a>
+                        <a href="{{ route('settings.index') }}" class="dropdown-item"><x-tabler-adjustments /> Site settings</a>
                         <div class="dropdown-divider"></div>
                         <a href="{{ route('logout') }}" class="dropdown-item danger"
                             onclick="event.preventDefault(); document.getElementById('logout-form-profile').submit();">
-                            <i class="fas fa-sign-out-alt"></i> Sign Out
+                            <x-tabler-logout /> Sign Out
                         </a>
                         <form id="logout-form-profile" action="{{ route('logout') }}" method="POST" class="d-none">
                             @csrf</form>
@@ -675,7 +786,7 @@
             </div>
             <button class="collapse-toggle" id="collapseToggle" type="button" title="Collapse sidebar"
                 aria-label="Collapse navigation" aria-controls="sidebar" aria-expanded="true">
-                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                <x-tabler-chevron-left />
             </button>
         </div>
 
@@ -684,21 +795,15 @@
             {{-- Dashboard --}}
             <li>
                 <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                    <i class="fas fa-home"></i>
+                    <x-tabler-home />
                     <span>Dashboard</span>
                 </a>
             </li>
 
-            <li class="sidebar-title">Website</li>
-
-
-
-            <li class="sidebar-title">Management</li>
-
             {{-- Slider --}}
             <li>
                 <a href="{{ route('sliders.index') }}" class="{{ request()->routeIs('sliders.*') ? 'active' : '' }}">
-                    <i class="fas fa-images"></i>
+                    <x-tabler-photo />
                     <span>Slider</span>
                 </a>
             </li>
@@ -706,128 +811,88 @@
             {{-- About --}}
             <li>
                 <a href="{{ route('about.index') }}" class="{{ request()->routeIs('about.*') ? 'active' : '' }}">
-                    <i class="fas fa-info-circle"></i>
+                    <x-tabler-info-circle />
                     <span>About Us</span>
                 </a>
             </li>
 
-             {{-- About --}}
+             {{-- Gallery --}}
             <li>
                 <a href="{{ route('gallery.index') }}" class="{{ request()->routeIs('gallery.*') ? 'active' : '' }}">
-                    <i class="fas fa-images"></i>
+                    <x-tabler-photo />
                     <span>Home Gallery</span>
                 </a>
             </li>
 
             {{-- Stories --}}
-            <li class="has-submenu {{ request()->routeIs('stories.*') ? 'open' : '' }}">
-                <a href="#">
-                    <i class="fas fa-book-open"></i>
-                    <span>Stories</span>
-                    <i class="fas fa-chevron-right submenu-arrow"></i>
-                </a>
-                <ul class="sidebar-submenu {{ request()->routeIs('stories.*') ? 'open' : '' }}">
-                    <li>
-                        <a href="{{ route('stories.index') }}"
+            <li class="{{ request()->routeIs('stories.*') ? 'open' : '' }}">
+                <a href="{{ route('stories.index') }}"
                             class="{{ request()->routeIs('stories.index') ? 'active' : '' }}">
-                            <i class="fas fa-list"></i> All Stories
-                        </a>
-                    </li>
-                </ul>
+                    <x-tabler-book />
+                    <span>Stories</span>
+                </a>
             </li>
 
             {{-- Press & Media --}}
-            <li class="has-submenu {{ request()->routeIs('press-media.*') ? 'open' : '' }}">
-                <a href="#">
-                    <i class="fas fa-newspaper"></i>
-                    <span>Press & Media</span>
-                    <i class="fas fa-chevron-right submenu-arrow"></i>
-                </a>
-                <ul class="sidebar-submenu {{ request()->routeIs('press-media.*') ? 'open' : '' }}">
-                    <li>
-                        <a href="{{ route('press-media.index') }}"
+            <li class="{{ request()->routeIs('press-media.*') ? 'open' : '' }}">
+                <a href="{{ route('press-media.index') }}"
                             class="{{ request()->routeIs('press-media.index') ? 'active' : '' }}">
-                            <i class="fas fa-list"></i> All Press Media
-                        </a>
-                    </li>
-                </ul>
+                    <x-tabler-news />
+                    <span>Press & Media</span>
+                </a>
             </li>
 
             {{-- Projects --}}
-            <li class="has-submenu {{ request()->routeIs('projects.*') ? 'open' : '' }}">
-                <a href="#">
-                    <i class="fas fa-building"></i>
-                    <span>Projects</span>
-                    <i class="fas fa-chevron-right submenu-arrow"></i>
-                </a>
-                <ul class="sidebar-submenu {{ request()->routeIs('projects.*') ? 'open' : '' }}">
-                    <li>
-                        <a href="{{ route('projects.index') }}"
+            <li class="{{ request()->routeIs('projects.*') ? 'open' : '' }}">
+                <a href="{{ route('projects.index') }}"
                             class="{{ request()->routeIs('projects.index') ? 'active' : '' }}">
-                            <i class="fas fa-list"></i> All Projects
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('projects.create') }}"
-                            class="{{ request()->routeIs('projects.create') ? 'active' : '' }}">
-                            <i class="fas fa-plus"></i> Add Project
-                        </a>
-                    </li>
-                </ul>
+                    <x-tabler-building />
+                    <span>Projects</span>
+                </a>
             </li>
 
             {{-- Amenity Templates --}}
-            <li class="has-submenu {{ request()->routeIs('amenities.*') ? 'open' : '' }}">
-                <a href="#">
-                    <i class="fas fa-th-large"></i>
-                    <span>Amenity</span>
-                    <i class="fas fa-chevron-right submenu-arrow"></i>
-                </a>
-                <ul class="sidebar-submenu {{ request()->routeIs('amenities.*') ? 'open' : '' }}">
-                    <li>
-                        <a href="{{ route('amenities.index') }}"
+            <li class="{{ request()->routeIs('amenities.*') ? 'open' : '' }}">
+                <a href="{{ route('amenities.index') }}"
                             class="{{ request()->routeIs('amenities.*') ? 'active' : '' }}">
-                            <i class="fas fa-list"></i> All Amenities
-                        </a>
-                    </li>
-                </ul>
+                    <x-tabler-layout-dashboard />
+                    <span>Amenity</span>
+                </a>
             </li>
 
             {{-- Pages --}}
-            <li class="has-submenu {{ request()->routeIs('pages.*') ? 'open' : '' }}">
-                <a href="#">
-                    <i class="fas fa-file-alt"></i>
-                    <span>Pages</span>
-                    <i class="fas fa-chevron-right submenu-arrow"></i>
-                </a>
-                <ul class="sidebar-submenu {{ request()->routeIs('pages.*') ? 'open' : '' }}">
-                    <li>
-                        <a href="{{ route('pages.index') }}"
+            <li class="{{ request()->routeIs('pages.*') ? 'open' : '' }}">
+                <a href="{{ route('pages.index') }}"
                             class="{{ request()->routeIs('pages.index') ? 'active' : '' }}">
-                            <i class="fas fa-list"></i> All Pages
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('pages.create') }}"
-                            class="{{ request()->routeIs('pages.create') ? 'active' : '' }}">
-                            <i class="fas fa-plus"></i> Add Page
-                        </a>
-                    </li>
-                </ul>
+                    <x-tabler-file-text />
+                    <span>Pages</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ route('menus.index') }}" class="{{ request()->routeIs('menus.*') ? 'active' : '' }}">
+                    <x-tabler-menu /><span>Navigation menus</span>
+                </a>
             </li>
 
             {{-- Leads --}}
             <li>
                 <a href="{{ route('leads.index') }}" class="{{ request()->routeIs('leads.*') ? 'active' : '' }}">
-                    <i class="fas fa-users"></i>
+                    <x-tabler-users />
                     <span>Leads</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ route('media.index') }}" class="{{ request()->routeIs('media.*') ? 'active' : '' }}">
+                    <x-tabler-movie /><span>Media library</span>
                 </a>
             </li>
 
             {{-- Languages --}}
             <li>
                 <a href="{{ route('languages.index') }}" class="{{ request()->routeIs('languages.*') ? 'active' : '' }}">
-                    <i class="fas fa-language"></i>
+                    <x-tabler-language />
                     <span>Languages</span>
                 </a>
             </li>
@@ -835,25 +900,14 @@
             {{-- Theme Settings --}}
             <li>
                 <a href="{{ route('theme-settings.index') }}" class="{{ request()->routeIs('theme-settings.*') ? 'active' : '' }}">
-                    <i class="fas fa-paint-brush"></i>
+                    <x-tabler-paint />
                     <span>Theme Settings</span>
                 </a>
             </li>
-
-            <li class="sidebar-title">System</li>
-            <li>
-                <a href="{{ route('media.index') }}" class="{{ request()->routeIs('media.*') ? 'active' : '' }}">
-                    <i class="fas fa-photo-film"></i><span>Media library</span>
-                </a>
-            </li>
-            <li>
-                <a href="{{ route('menus.index') }}" class="{{ request()->routeIs('menus.*') ? 'active' : '' }}">
-                    <i class="fas fa-bars-staggered"></i><span>Navigation menus</span>
-                </a>
-            </li>
+            
             <li>
                 <a href="{{ route('settings.index') }}" class="{{ request()->routeIs('settings.*') ? 'active' : '' }}">
-                    <i class="fas fa-sliders"></i><span>Site settings</span>
+                    <x-tabler-adjustments /><span>Site settings</span>
                 </a>
             </li>
         </ul>
@@ -967,6 +1021,55 @@
             @if (session('warning'))
                 toastr.warning('{{ session('warning') }}');
             @endif
+        });
+    </script>
+    <style>
+        /* Global CKEditor Custom Styles */
+        .ck.ck-editor__main>.ck-editor__editable {
+            min-height: 180px;
+            border: 2px solid var(--border, #e5e7eb) !important;
+            border-radius: 0 0 10px 10px !important;
+            transition: all 0.2s;
+            font-family: inherit;
+            color: var(--text-primary, #1f2937);
+        }
+
+        .ck.ck-editor__main>.ck-editor__editable.ck-focused {
+            border-color: var(--primary, #0f5a9e) !important;
+            box-shadow: 0 0 0 3px rgba(15, 90, 158, 0.12) !important;
+            outline: none !important;
+        }
+
+        .ck.ck-toolbar {
+            border-radius: 10px 10px 0 0 !important;
+            border: 2px solid var(--border, #e5e7eb) !important;
+            border-bottom: 1px solid var(--border, #e5e7eb) !important;
+            background: var(--surface-light, #f8fafc) !important;
+            padding: 0.25rem 0.5rem !important;
+        }
+
+        .ck.ck-editor {
+            border-radius: 10px !important;
+            border: none !important;
+        }
+
+        .ck.ck-balloon-panel {
+            z-index: 99999 !important;
+        }
+
+        .ck-rounded-corners .ck.ck-editor__top .ck-sticky-panel .ck-toolbar {
+            border-radius: 10px 10px 0 0 !important;
+        }
+    </style>
+    <!-- CKEditor 5 (Global) -->
+    <script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            document.querySelectorAll('.ckeditor-classic').forEach((el) => {
+                ClassicEditor.create(el, {
+                    toolbar: ['heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote', '|', 'undo', 'redo'],
+                }).catch(error => { console.error(error); });
+            });
         });
     </script>
 </body>

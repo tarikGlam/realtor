@@ -21,13 +21,22 @@ class StoryController extends Controller
         return view('admin.stories.index', compact('stories', 'categories'));
     }
 
+    public function create()
+    {
+        $categories = StoryCategory::latest()->get();
+        return view('admin.stories.create', compact('categories'));
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'title'       => 'required|string|max:255',
-            'description' => 'required|string',
-            'category_id' => 'required|exists:story_categories,id',
-            'image'       => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+            'title'            => 'required|string|max:255',
+            'description'      => 'required|string',
+            'category_id'      => 'required|exists:story_categories,id',
+            'image'            => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+            'meta_title'       => 'nullable|string|max:255',
+            'meta_description' => 'nullable|string',
+            'meta_keywords'    => 'nullable|string|max:255',
         ]);
 
         if ($request->hasFile('image')) {
@@ -42,18 +51,20 @@ class StoryController extends Controller
 
     public function edit(Story $story)
     {
-        abort(404);
+        $categories = StoryCategory::latest()->get();
+        return view('admin.stories.edit', compact('story', 'categories'));
     }
 
     public function update(Request $request, Story $story)
     {
-
-
         $validated = $request->validate([
-            'title'       => 'required|string|max:255',
-            'description' => 'required|string',
-            'category_id' => 'required|exists:story_categories,id',
-            'image'       => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+            'title'            => 'required|string|max:255',
+            'description'      => 'required|string',
+            'category_id'      => 'required|exists:story_categories,id',
+            'image'            => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+            'meta_title'       => 'nullable|string|max:255',
+            'meta_description' => 'nullable|string',
+            'meta_keywords'    => 'nullable|string|max:255',
         ]);
 
         if ($request->hasFile('image')) {
@@ -64,6 +75,7 @@ class StoryController extends Controller
         }
 
         $story->update($validated);
+        
         return redirect()->route('stories.index')
             ->with('success', 'Story updated successfully!');
     }

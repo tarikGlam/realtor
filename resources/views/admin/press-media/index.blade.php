@@ -4,20 +4,19 @@
 
 @section('content')
 
-    <div class="page-header">
-        <div class="header-content">
-            <h1><i class="fas fa-newspaper me-2" style="color:var(--primary)"></i>Press & Media</h1>
-            <p>Manage all press releases and media items</p>
-        </div>
-        <div class="d-flex gap-2 flex-wrap">
-            <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#pmCategoryModal">
-                <i class="fas fa-tags"></i> Manage Categories
-            </button>
-            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createPmModal">
-                <i class="fas fa-plus"></i> Add Press Media
-            </button>
+<div class="row">
+    <div class="col-12">
+        <div class="page-title-box mb-3 d-sm-flex align-items-center justify-content-between">
+            <h4 class="mb-0 font-size-18">Press & Media</h4>
+            <div class="d-flex gap-2 flex-wrap">
+                <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#pmCategoryModal">
+                    <x-tabler-tags class="me-1" /> Manage Categories
+                </button>
+                <a href="{{ route('press-media.create') }}" class="btn btn-primary">                   <x-tabler-plus class="me-1" /> Add Press Media                </a>
+            </div>
         </div>
     </div>
+</div>
 
     {{-- ===== PRESS MEDIA GRID ===== --}}
     @if ($pressMedias->count() > 0)
@@ -30,22 +29,17 @@
                                 <img src="{{ asset($item->image) }}" alt="{{ $item->title }}">
                             @else
                                 <div class="story-img-placeholder">
-                                    <i class="fas fa-newspaper fa-3x"></i>
+                                    <x-tabler-news />
                                 </div>
                             @endif
 
                             <div class="story-overlay-actions">
-                                <button class="soa-btn soa-edit" data-bs-toggle="modal" data-bs-target="#editPmModal"
-                                    data-id="{{ $item->id }}" data-title="{{ $item->title }}"
-                                    data-link="{{ $item->link }}"
-                                    data-description="{{ htmlspecialchars($item->description) }}"
-                                    data-category="{{ $item->category_id }}" data-image="{{ asset($item->image) }}"
-                                    title="Edit">
-                                    <i class="fas fa-pencil-alt"></i>
-                                </button>
+                                <a href="{{ route('press-media.edit', $item->id) }}" class="soa-btn soa-edit" title="Edit">
+                                    <x-tabler-pencil />
+                                </a>
                                 <button class="soa-btn soa-delete" data-bs-toggle="modal" data-bs-target="#deletePmModal"
                                     data-id="{{ $item->id }}" data-title="{{ $item->title }}" title="Delete">
-                                    <i class="fas fa-trash-alt"></i>
+                                    <x-tabler-trash />
                                 </button>
                             </div>
 
@@ -57,8 +51,7 @@
                         <div class="story-body">
                             <h5 class="story-title">{{ $item->title }}</h5>
                             <p class="story-desc">{!! Str::limit(strip_tags($item->description), 80) !!}</p>
-                            <span class="story-date"><i
-                                    class="fas fa-clock me-1"></i>{{ $item->created_at->diffForHumans() }}</span>
+                            <span class="story-date"><x-tabler-clock class="me-1" />{{ $item->created_at->diffForHumans() }}</span>
                         </div>
                     </div>
                 </div>
@@ -72,131 +65,31 @@
         @endif
     @else
         <div class="empty-state">
-            <i class="fas fa-newspaper"></i>
+            <x-tabler-news />
             <h4>No Press Media Yet</h4>
             <p>Start by adding your first press or media item.</p>
-            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createPmModal">
-                <i class="fas fa-plus"></i> Add First Item
-            </button>
+            <a href="{{ route('press-media.create') }}" class="btn btn-primary">\n                <x-tabler-plus /> Add First Item\n            </a>
         </div>
     @endif
 
-    {{-- ==================== CREATE PRESS MEDIA MODAL ==================== --}}
-    <div class="modal fade" id="createPmModal" tabindex="-1">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content admin-modal">
-                <div class="modal-header">
-                    <h5 class="modal-title"><i class="fas fa-plus-circle me-2"></i>Add Press & Media</h5>
-                    <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><i
-                            class="fas fa-times"></i></button>
-                </div>
-                <form action="{{ route('press-media.store') }}" method="POST" enctype="multipart/form-data"
-                    id="createPmForm">
-                    @csrf
-                    <div class="modal-body">
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label class="form-label-admin">Title <span class="text-danger">*</span></label>
-                                <input type="text" name="title" class="form-control-admin" placeholder="Title..."
-                                    required>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label-admin">Category <span class="text-danger">*</span></label>
-                                <select name="category_id" class="form-control-admin" required>
-                                    <option value="">— Select Category —</option>
-                                    @foreach ($categories as $cat)
-                                        <option value="{{ $cat->id }}">{{ $cat->name }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label-admin">External Link</label>
-                                <input type="url" name="link" class="form-control-admin"
-                                    placeholder="https://example.com/article">
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label-admin">Description <span class="text-danger">*</span></label>
-                                <textarea name="description" id="createPmDescription" class="form-control-admin" rows="4"
-                                    placeholder="Description..."></textarea>
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label-admin">Image</label>
-                                <div class="file-upload-wrap">
-                                    <input type="file" name="image" id="createPmImage" class="file-input"
-                                        accept="image/*">
-                                    <label for="createPmImage" class="file-label"><i
-                                            class="fas fa-cloud-upload-alt me-2"></i> Choose Image</label>
-                                    <div class="image-preview-wrap" id="createPmPreview" style="display:none;">
-                                        <img id="createPmPreviewImg" src="" alt="Preview">
-                                    </div>
-                                </div>
-                            </div>
+    
                         </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i> Save</button>
+                        <button type="submit" class="btn btn-primary"><x-tabler-device-floppy class="me-1" /> Save</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
 
-    {{-- ==================== EDIT PRESS MEDIA MODAL ==================== --}}
-    <div class="modal fade" id="editPmModal" tabindex="-1">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content admin-modal">
-                <div class="modal-header">
-                    <h5 class="modal-title"><i class="fas fa-edit me-2"></i>Edit Press & Media</h5>
-                    <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><i
-                            class="fas fa-times"></i></button>
-                </div>
-                <form id="editPmForm" action="" method="POST" enctype="multipart/form-data">
-                    @csrf
-                    <input type="hidden" name="_method" value="PUT">
-                    <div class="modal-body">
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label class="form-label-admin">Title <span class="text-danger">*</span></label>
-                                <input type="text" name="title" id="editPmTitle" class="form-control-admin"
-                                    required>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label-admin">Category <span class="text-danger">*</span></label>
-                                <select name="category_id" id="editPmCategory" class="form-control-admin" required>
-                                    <option value="">— Select Category —</option>
-                                    @foreach ($categories as $cat)
-                                        <option value="{{ $cat->id }}">{{ $cat->name }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label-admin">External Link</label>
-                                <input type="url" name="link" id="editPmLink" class="form-control-admin"
-                                    placeholder="https://example.com/article">
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label-admin">Description <span class="text-danger">*</span></label>
-                                <textarea name="description" id="editPmDescription" class="form-control-admin" rows="4"></textarea>
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label-admin">Image <small class="text-muted">(Leave empty to keep
-                                        current)</small></label>
-                                <div class="file-upload-wrap">
-                                    <input type="file" name="image" id="editPmImage" class="file-input"
-                                        accept="image/*">
-                                    <label for="editPmImage" class="file-label"><i
-                                            class="fas fa-cloud-upload-alt me-2"></i> Choose New Image</label>
-                                    <div class="image-preview-wrap" id="editPmPreview">
-                                        <img id="editPmPreviewImg" src="" alt="Preview">
-                                    </div>
-                                </div>
-                            </div>
+    
                         </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i> Update</button>
+                        <button type="submit" class="btn btn-primary"><x-tabler-device-floppy class="me-1" /> Update</button>
                     </div>
                 </form>
             </div>
@@ -209,12 +102,11 @@
             <div class="modal-content admin-modal">
                 <div class="modal-header"
                     style="background: rgba(239,68,68,0.1); border-bottom-color: rgba(239,68,68,0.2);">
-                    <h5 class="modal-title" style="color:var(--danger)"><i class="fas fa-trash me-2"></i>Delete Item</h5>
-                    <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><i
-                            class="fas fa-times"></i></button>
+                    <h5 class="modal-title" style="color:var(--danger)"><x-tabler-trash class="me-2" />Delete Item</h5>
+                    <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><x-tabler-x /></button>
                 </div>
                 <div class="modal-body text-center py-4">
-                    <i class="fas fa-exclamation-triangle fa-3x mb-3" style="color:var(--warning)"></i>
+                    <x-tabler-alert-triangle class="mb-3" />
                     <p class="mb-0">Delete <strong id="deletePmTitle"></strong>?</p>
                     <small class="text-muted">This action cannot be undone.</small>
                 </div>
@@ -223,7 +115,7 @@
                     <form id="deletePmForm" action="" method="POST">
                         @csrf
                         <input type="hidden" name="_method" value="DELETE">
-                        <button type="submit" class="btn btn-danger"><i class="fas fa-trash me-1"></i> Delete</button>
+                        <button type="submit" class="btn btn-danger"><x-tabler-trash class="me-1" /> Delete</button>
                     </form>
                 </div>
             </div>
@@ -235,9 +127,8 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content admin-modal">
                 <div class="modal-header">
-                    <h5 class="modal-title"><i class="fas fa-tags me-2"></i>Press Media Categories</h5>
-                    <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><i
-                            class="fas fa-times"></i></button>
+                    <h5 class="modal-title"><x-tabler-tags class="me-2" />Press Media Categories</h5>
+                    <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><x-tabler-x /></button>
                 </div>
                 <div class="modal-body">
                     <form action="{{ route('press-media.categories.store') }}" method="POST" class="mb-4">
@@ -246,7 +137,7 @@
                         <div class="d-flex gap-2">
                             <input type="text" name="name" class="form-control-admin flex-grow-1"
                                 placeholder="Category name..." required>
-                            <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i></button>
+                            <button type="submit" class="btn btn-primary"><x-tabler-plus /></button>
                         </div>
                     </form>
 
@@ -254,17 +145,16 @@
                         @forelse($categories as $cat)
                             <div class="cat-item" id="pm-cat-row-{{ $cat->id }}">
                                 <div class="cat-view-mode">
-                                    <span class="cat-name"><i class="fas fa-tag me-2"
-                                            style="color:var(--primary)"></i>{{ $cat->name }}</span>
+                                    <span class="cat-name"><x-tabler-tag class="me-2" />{{ $cat->name }}</span>
                                     <div class="cat-actions">
                                         <button class="cat-btn cat-btn-edit"
                                             onclick="editPmCat({{ $cat->id }}, '{{ addslashes($cat->name) }}')">
-                                            <i class="fas fa-pencil-alt"></i>
+                                            <x-tabler-pencil />
                                         </button>
                                         <button class="cat-btn cat-btn-delete"
                                             onclick="confirmDeletePmCat({{ $cat->id }}, '{{ addslashes($cat->name) }}')"
                                             title="Delete">
-                                            <i class="fas fa-trash"></i>
+                                            <x-tabler-trash />
                                         </button>
                                     </div>
                                 </div>
@@ -276,18 +166,16 @@
                                         <input type="text" name="name" class="form-control-admin flex-grow-1"
                                             value="{{ $cat->name }}" required>
                                         <button type="submit" class="cat-btn"
-                                            style="background:rgba(16,185,129,0.15); color:var(--success)"><i
-                                                class="fas fa-check"></i></button>
+                                            style="background:rgba(16,185,129,0.15); color:var(--success)"><x-tabler-check /></button>
                                         <button type="button" class="cat-btn"
                                             style="background:rgba(107,114,128,0.1); color:var(--text-muted)"
-                                            onclick="cancelPmCat({{ $cat->id }})"><i
-                                                class="fas fa-times"></i></button>
+                                            onclick="cancelPmCat({{ $cat->id }})"><x-tabler-x /></button>
                                     </form>
                                 </div>
                             </div>
                         @empty
                             <div class="text-center py-3 text-muted">
-                                <i class="fas fa-inbox me-2"></i>No categories yet.
+                                <x-tabler-inbox class="me-2" />No categories yet.
                             </div>
                         @endforelse
                     </div>
@@ -302,13 +190,12 @@
             <div class="modal-content admin-modal">
                 <div class="modal-header"
                     style="background: rgba(239,68,68,0.1); border-bottom-color: rgba(239,68,68,0.2);">
-                    <h5 class="modal-title" style="color:var(--danger)"><i class="fas fa-trash me-2"></i>Delete Category
+                    <h5 class="modal-title" style="color:var(--danger)"><x-tabler-trash class="me-2" />Delete Category
                     </h5>
-                    <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><i
-                            class="fas fa-times"></i></button>
+                    <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><x-tabler-x /></button>
                 </div>
                 <div class="modal-body text-center py-4">
-                    <i class="fas fa-exclamation-triangle fa-3x mb-3" style="color:var(--warning)"></i>
+                    <x-tabler-alert-triangle class="mb-3" />
                     <p class="mb-0">Delete <strong id="deletePmCatName"></strong>?</p>
                 </div>
                 <div class="modal-footer">
@@ -316,7 +203,7 @@
                     <form id="deletePmCategoryForm" action="" method="POST">
                         @csrf
                         <input type="hidden" name="_method" value="DELETE">
-                        <button type="submit" class="btn btn-danger"><i class="fas fa-trash me-1"></i> Delete</button>
+                        <button type="submit" class="btn btn-danger"><x-tabler-trash class="me-1" /> Delete</button>
                     </form>
                 </div>
             </div>
@@ -685,8 +572,7 @@
         }
     </style>
 
-    {{-- CKEditor CDN --}}
-    <script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
+    {{-- CKEditor CDN removed because it is now globally included in master.blade.php --}}
 
     @push('scripts')
         <script>
@@ -701,100 +587,6 @@
             // DOCUMENT READY
             // =====================================================
             $(document).ready(function() {
-
-                // ================= CKEDITOR CREATE =================
-                if (document.querySelector('#createPmDescription')) {
-                    ClassicEditor.create(document.querySelector('#createPmDescription'))
-                        .then(editor => {
-                            createPmEditor = editor;
-                        })
-                        .catch(error => console.error(error));
-                }
-
-                // ================= CKEDITOR EDIT =================
-                if (document.querySelector('#editPmDescription')) {
-                    ClassicEditor.create(document.querySelector('#editPmDescription'))
-                        .then(editor => {
-                            editPmEditor = editor;
-                        })
-                        .catch(error => console.error(error));
-                }
-
-
-                // =====================================================
-                // IMAGE PREVIEW (CREATE)
-                // =====================================================
-                $('#createPmImage').on('change', function() {
-
-                    const file = this.files[0];
-
-                    if (file) {
-                        const reader = new FileReader();
-
-                        reader.onload = function(e) {
-                            $('#createPmPreviewImg').attr('src', e.target.result);
-                            $('#createPmPreview').fadeIn();
-                        };
-
-                        reader.readAsDataURL(file);
-                    }
-                });
-
-
-                // =====================================================
-                // IMAGE PREVIEW (EDIT)
-                // =====================================================
-                $('#editPmImage').on('change', function() {
-
-                    const file = this.files[0];
-
-                    if (file) {
-                        const reader = new FileReader();
-
-                        reader.onload = function(e) {
-                            $('#editPmPreviewImg').attr('src', e.target.result);
-                        };
-
-                        reader.readAsDataURL(file);
-                    }
-                });
-
-
-                // =====================================================
-                // EDIT MODAL LOAD DATA
-                // =====================================================
-                $('#editPmModal').on('show.bs.modal', function(event) {
-
-                    const button = $(event.relatedTarget);
-
-                    const id = button.data('id');
-                    const title = button.data('title');
-                    const category = button.data('category');
-                    const description = button.data('description') || '';
-                    const image = button.data('image');
-
-                    // Set values
-                    $('#editPmTitle').val(title);
-                    const link = button.data('link') || '';
-                    $('#editPmLink').val(link);
-
-                    $('#editPmCategory').val(category);
-
-                    if (image) {
-                        $('#editPmPreviewImg').attr('src', image);
-                    }
-
-                    // IMPORTANT: only change action (NOT method)
-                    $('#editPmForm').attr('action', '/admin/press-media/' + id);
-
-                    // Fix HTML decode
-                    const decodedDescription = $('<textarea/>').html(description).text();
-
-                    if (editPmEditor) {
-                        editPmEditor.setData(decodedDescription);
-                    }
-                });
-
 
                 // =====================================================
                 // DELETE PRESS MEDIA MODAL
@@ -812,51 +604,7 @@
                 });
 
 
-                // =====================================================
-                // CREATE FORM SUBMIT
-                // =====================================================
-                $('#createPmForm').on('submit', function(e) {
-
-                    if (createPmEditor) {
-
-                        const data = createPmEditor.getData();
-
-                        if (!data.trim()) {
-                            e.preventDefault();
-                            alert('Description is required!');
-                            return false;
-                        }
-
-                        $('#createPmDescription').val(data);
-                    }
-                });
-
-
-                // =====================================================
-                // EDIT FORM SUBMIT
-                // =====================================================
-                $('#editPmForm').on('submit', function(e) {
-
-                    if (editPmEditor) {
-
-                        const data = editPmEditor.getData();
-
-                        if (!data.trim()) {
-                            e.preventDefault();
-                            alert('Description is required!');
-                            return false;
-                        }
-
-                        $('#editPmDescription').val(data);
-                    }
-                });
-
-
-            });
-
-
-            // =====================================================
-            // CATEGORY EDIT FUNCTION
+                // CATEGORY EDIT FUNCTION
             // =====================================================
             function editPmCat(id, name) {
 

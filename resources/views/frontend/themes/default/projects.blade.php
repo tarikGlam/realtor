@@ -12,10 +12,10 @@
     <title> {{ config('cms.company_name') }} </title>
     <link rel="shortcut icon" href="{{ asset('frontend/images/favicon.ico') }}" type="image/ico" />
     <link href="{{ asset('frontend/css/style.css') }}" rel="stylesheet" />
-    <link rel="preload" href="{{ asset('frontend/css/font-awesome.min.css') }}" as="style"
+
         onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
-        <link href="{{ asset('frontend/css/font-awesome.min.css') }}" rel="stylesheet">
+
     </noscript>
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap"
         as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -328,17 +328,14 @@
                         <div class="socials-wrap disable-drag">
                             <ul class="socials">
                                 <li><span class="parallax-wrap"><a class="parallax-element"
-                                            href="https://www.facebook.com/RanksfcCTG/" target="_blank"><i
-                                                class="fa fa-facebook"></i></a></span></li>
+                                            href="https://www.facebook.com/RanksfcCTG/" target="_blank"><x-tabler-brand-facebook /></a></span></li>
                                 <li><span class="parallax-wrap"><a class="parallax-element"
                                             href="https://www.youtube.com/channel/UCSvLS6G-MOjuGRZRCTO62Xg"
-                                            target="_blank"><i class="fa fa-youtube"></i></a></span></li>
+                                            target="_blank"><x-tabler-brand-youtube /></a></span></li>
                                 <li><span class="parallax-wrap"><a class="parallax-element"
-                                            href="https://www.linkedin.com/company/ranksfc" target="_blank"><i
-                                                class="fa fa-linkedin"></i></a></span></li>
+                                            href="https://www.linkedin.com/company/ranksfc" target="_blank"><x-tabler-brand-linkedin /></a></span></li>
                                 <li><span class="parallax-wrap"><a class="parallax-element"
-                                            href="https://www.instagram.com/ranksfc/" target="_blank"><i
-                                                class="fa fa-instagram"></i></a></span></li>
+                                            href="https://www.instagram.com/ranksfc/" target="_blank"><x-tabler-brand-instagram /></a></span></li>
                             </ul>
                         </div>
                         <div class="copyright dark-section-container"

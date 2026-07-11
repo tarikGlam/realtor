@@ -5,17 +5,14 @@
 @endpush
 
 @section('content')
-<div class="container my-5">
-    <div class="row mb-4">
-        <div class="col-md-8">
-            <h2 style="font-family: 'Playfair Display', serif; font-weight: 800; color: #0f3a5e;">
-                <i class="fas fa-edit"></i> Edit Page
-            </h2>
-        </div>
-        <div class="col-md-4 text-end">
-            <a href="{{ route('pages.index') }}" class="btn btn-secondary">
-                <i class="fas fa-arrow-left"></i> Back to Pages
-            </a>
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box mb-3 d-sm-flex align-items-center justify-content-between">
+                <h4 class="mb-0 font-size-18">Edit Page</h4>
+                <a href="{{ route('pages.index') }}" class="btn btn-outline-secondary">
+                    <x-tabler-arrow-left class="me-1" /> Back to Pages
+                </a>
+            </div>
         </div>
     </div>
 
@@ -65,13 +62,12 @@
 
                 <div class="text-end mt-4">
                     <button type="submit" class="btn btn-primary px-4">
-                        <i class="fas fa-save"></i> Update Page
+                        <x-tabler-device-floppy /> Update Page
                     </button>
                 </div>
             </form>
         </div>
     </div>
-</div>
 @endsection
 
 @push('scripts')

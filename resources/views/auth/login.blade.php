@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ config('cms.company_name') }} - Login</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
     <style>
         * {
             margin: 0;
@@ -378,7 +378,7 @@
                             placeholder="you@example.com"
                             required
                         >
-                        <i class="fas fa-envelope"></i>
+                        <x-tabler-mail />
                     </div>
                     <div class="error-message" id="emailError"></div>
                 </div>
@@ -395,7 +395,7 @@
                             placeholder="Enter your password"
                             required
                         >
-                        <i class="fas fa-lock"></i>
+                        <x-tabler-lock />
                     </div>
                     <div class="error-message" id="passwordError"></div>
                 </div>

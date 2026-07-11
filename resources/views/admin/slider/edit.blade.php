@@ -417,14 +417,18 @@
     <div class="container-fluid">
 
         <!-- Header -->
-        <div class="header-nav">
-            <div class="form-header">
-                <h1><i class="fas fa-edit"></i> Edit Slider</h1>
-                <p>Update the slider image or visibility status</p>
+        <!-- Header -->
+        <div class="row">
+            <div class="col-12">
+                <div class="page-title-box mb-3 d-sm-flex align-items-center justify-content-between">
+                    <h4 class="mb-0 font-size-18">{{ __('Edit Slider') }}</h4>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <a href="{{ route('sliders.index') }}" class="btn btn-outline-secondary">
+                            <x-tabler-arrow-left class="me-1" /> {{ __('Back to Sliders') }}
+                        </a>
+                    </div>
+                </div>
             </div>
-            <a href="{{ route('sliders.index') }}" class="back-button">
-                <i class="fas fa-arrow-left"></i> Back to Sliders
-            </a>
         </div>
 
         <div class="row">
@@ -442,7 +446,7 @@
                             <!-- Image Field -->
                             <div class="form-group">
                                 <label for="image">
-                                    <i class="fas fa-image"></i>
+                                    <x-tabler-photo />
                                     Slider Image
                                 </label>
 
@@ -450,7 +454,7 @@
                                 @if($slider->image && file_exists(storage_path('app/public/' . $slider->image)))
                                     <div class="current-image-box">
                                         <div class="label-row">
-                                            <i class="fas fa-check-circle"></i> Current Image
+                                            <x-tabler-circle-check /> Current Image
                                         </div>
                                         <img src="{{ asset($slider->image) }}"
                                              alt="Current Slider Image"
@@ -466,17 +470,17 @@
                                            accept="image/*">
                                     <div class="upload-icon">🔄</div>
                                     <div class="upload-text">Click to replace image</div>
-                                    <div class="upload-hint">Leave empty to keep the current image</div>
+                                    <div class="upload-hint">{{ __('Leave empty to keep the current image') }}</div>
                                     <div class="upload-filename" id="uploadFilename"></div>
                                 </div>
                                 <span class="replace-note">
-                                    <i class="fas fa-info-circle"></i>
+                                    <x-tabler-info-circle />
                                     Only upload if you want to replace the existing image.
                                 </span>
 
                                 @error('image')
                                     <div class="invalid-feedback">
-                                        <i class="fas fa-exclamation-circle"></i> {{ $message }}
+                                        <x-tabler-alert-circle /> {{ $message }}
                                     </div>
                                 @enderror
 
@@ -492,7 +496,7 @@
                             <!-- Active Status -->
                             <div class="form-group">
                                 <label>
-                                    <i class="fas fa-toggle-on"></i>
+                                    <x-tabler-toggle-right />
                                     Visibility Status
                                 </label>
                                 <div class="toggle-wrapper">
@@ -503,8 +507,8 @@
                                            value="1"
                                            {{ old('is_active', $slider->is_active) ? 'checked' : '' }}>
                                     <label class="toggle-label-text" for="is_active">
-                                        <strong>Show on Website</strong>
-                                        <span>Only active sliders will be displayed to visitors</span>
+                                        <strong>{{ __('Show on Website') }}</strong>
+                                        <span>{{ __('Only active sliders will be displayed to visitors') }}</span>
                                     </label>
                                     <span class="toggle-status {{ old('is_active', $slider->is_active) ? 'active' : 'inactive' }}" id="toggleStatus">
                                         {{ old('is_active', $slider->is_active) ? 'Active' : 'Inactive' }}
@@ -515,10 +519,10 @@
                             <!-- Actions -->
                             <div class="form-actions">
                                 <button type="submit" class="btn btn-primary">
-                                    <i class="fas fa-save"></i> Update Slider
+                                    <x-tabler-device-floppy /> Update Slider
                                 </button>
                                 <a href="{{ route('sliders.index') }}" class="btn btn-secondary">
-                                    <i class="fas fa-times"></i> Cancel
+                                    <x-tabler-x /> Cancel
                                 </a>
                             </div>
                         </form>
@@ -530,40 +534,40 @@
             <div class="col-lg-4">
                 <div class="sidebar-card">
                     <div class="sidebar-card-header">
-                        <i class="fas fa-ruler-combined"></i> Image Guidelines
+                        <x-tabler-ruler /> Image Guidelines
                     </div>
                     <div class="sidebar-card-body">
                         <div class="sidebar-tip">
-                            <i class="fas fa-check-circle"></i>
-                            <div><strong>Recommended Size:</strong><br>1920 × 600 pixels</div>
+                            <x-tabler-circle-check />
+                            <div><strong>{{ __('Recommended Size:') }}</strong><br>1920 × 600 pixels</div>
                         </div>
                         <div class="sidebar-tip">
-                            <i class="fas fa-check-circle"></i>
+                            <x-tabler-circle-check />
                             <div><strong>Minimum Size:</strong><br>1280 × 400 pixels</div>
                         </div>
                         <div class="sidebar-tip">
-                            <i class="fas fa-check-circle"></i>
-                            <div><strong>Formats:</strong><br>JPEG, PNG, GIF</div>
+                            <x-tabler-circle-check />
+                            <div><strong>{{ __('Formats:') }}</strong><br>JPEG, PNG, GIF</div>
                         </div>
                         <div class="sidebar-tip">
-                            <i class="fas fa-check-circle"></i>
-                            <div><strong>Max File Size:</strong><br>2 Megabytes</div>
+                            <x-tabler-circle-check />
+                            <div><strong>{{ __('Max File Size:') }}</strong><br>2 Megabytes</div>
                         </div>
                     </div>
                 </div>
 
                 <div class="sidebar-card">
                     <div class="sidebar-card-header">
-                        <i class="fas fa-lightbulb"></i> Edit Tips
+                        <x-tabler-bulb /> Edit Tips
                     </div>
                     <div class="sidebar-card-body">
                         <div class="sidebar-tip">
-                            <i class="fas fa-info-circle"></i>
+                            <x-tabler-info-circle />
                             <span>Leave the upload area empty to <strong>keep the current image</strong>.</span>
                         </div>
                         <div class="sidebar-tip">
-                            <i class="fas fa-info-circle"></i>
-                            <span>Toggle <strong>Active</strong> to instantly show or hide this slider.</span>
+                            <x-tabler-info-circle />
+                            <span>Toggle <strong>{{ __('Active') }}</strong> to instantly show or hide this slider.</span>
                         </div>
                     </div>
                 </div>
@@ -614,10 +618,10 @@ document.addEventListener('DOMContentLoaded', function () {
     // Toggle label
     toggleInput.addEventListener('change', function () {
         if (this.checked) {
-            toggleStatus.textContent = 'Active';
+            toggleStatus.textContent = '{{ __(\'Active\') }}';
             toggleStatus.className = 'toggle-status active';
         } else {
-            toggleStatus.textContent = 'Inactive';
+            toggleStatus.textContent = '{{ __(\'Inactive\') }}';
             toggleStatus.className = 'toggle-status inactive';
         }
     });

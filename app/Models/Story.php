@@ -9,7 +9,7 @@ class Story extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['image', 'title', 'description', 'category_id'];
+    protected $fillable = ['image', 'title', 'description', 'category_id', 'meta_title', 'meta_description', 'meta_keywords'];
 
     public function category()
     {

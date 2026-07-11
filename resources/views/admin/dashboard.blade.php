@@ -7,7 +7,7 @@
 <div class="db-header">
     <div class="db-header-left">
         <div class="db-greeting" id="dbGreeting"></div>
-        <h1 class="db-title">Dashboard Overview</h1>
+        <h1 class="db-title">{{ __('Dashboard Overview') }}</h1>
         <p class="db-subtitle">
             <i class="fas fa-calendar-day"></i>
             <span id="dbDate"></span>
@@ -26,11 +26,11 @@
     {{-- Total Projects --}}
     <div class="db-stat-card db-blue" style="animation-delay:.05s">
         <div class="db-stat-icon-bg"><i class="fas fa-building"></i></div>
-        <div class="db-stat-label">Total Projects</div>
+        <div class="db-stat-label">{{ __('Total Projects') }}</div>
         <div class="db-stat-value" data-target="{{ $totalProjects }}">0</div>
         <div class="db-stat-footer">
             <span class="db-pill db-pill-blue">
-                <i class="fas fa-star"></i> {{ $featuredProjects }} featured
+                <i class="fas fa-star"></i> {{ $featuredProjects }} {{ __('featured') }}
             </span>
         </div>
     </div>
@@ -38,11 +38,11 @@
     {{-- Ongoing --}}
     <div class="db-stat-card db-amber" style="animation-delay:.10s">
         <div class="db-stat-icon-bg"><i class="fas fa-hammer"></i></div>
-        <div class="db-stat-label">Ongoing</div>
+        <div class="db-stat-label">{{ __('Ongoing') }}</div>
         <div class="db-stat-value" data-target="{{ $ongoingProjects }}">0</div>
         <div class="db-stat-footer">
             <span class="db-pill db-pill-amber">
-                <i class="fas fa-clock"></i> In progress
+                <i class="fas fa-clock"></i> {{ __('In progress') }}
             </span>
         </div>
     </div>
@@ -50,11 +50,11 @@
     {{-- Upcoming --}}
     <div class="db-stat-card db-violet" style="animation-delay:.15s">
         <div class="db-stat-icon-bg"><i class="fas fa-hourglass-start"></i></div>
-        <div class="db-stat-label">Upcoming</div>
+        <div class="db-stat-label">{{ __('Upcoming') }}</div>
         <div class="db-stat-value" data-target="{{ $upcomingProjects }}">0</div>
         <div class="db-stat-footer">
             <span class="db-pill db-pill-violet">
-                <i class="fas fa-calendar-plus"></i> Planned
+                <i class="fas fa-calendar-plus"></i> {{ __('Planned') }}
             </span>
         </div>
     </div>
@@ -62,11 +62,11 @@
     {{-- Delivered --}}
     <div class="db-stat-card db-green" style="animation-delay:.20s">
         <div class="db-stat-icon-bg"><i class="fas fa-circle-check"></i></div>
-        <div class="db-stat-label">Delivered</div>
+        <div class="db-stat-label">{{ __('Delivered') }}</div>
         <div class="db-stat-value" data-target="{{ $deliveredProjects }}">0</div>
         <div class="db-stat-footer">
             <span class="db-pill db-pill-green">
-                <i class="fas fa-check-double"></i> Completed
+                <i class="fas fa-check-double"></i> {{ __('Completed') }}
             </span>
         </div>
     </div>
@@ -85,10 +85,10 @@
         </div>
         <div class="db-mini-body">
             <div class="db-mini-val" data-target="{{ $totalSliders }}">0</div>
-            <div class="db-mini-label">Sliders</div>
+            <div class="db-mini-label">{{ __('Sliders') }}</div>
         </div>
         <div class="db-mini-badge" style="background:rgba(16,185,129,.12);color:#059669">
-            {{ $activeSliders }} active
+            {{ $activeSliders }} {{ __('active') }}
         </div>
     </div>
 
@@ -99,7 +99,7 @@
         </div>
         <div class="db-mini-body">
             <div class="db-mini-val" data-target="{{ $totalStories }}">0</div>
-            <div class="db-mini-label">Stories</div>
+            <div class="db-mini-label">{{ __('Stories') }}</div>
         </div>
         <div class="db-mini-badge" style="background:rgba(168,85,247,.1);color:#7e22ce">
             Total posts
@@ -265,7 +265,7 @@
                     <th>Title</th>
                     <th>Type</th>
                     <th>Location</th>
-                    <th>Status</th>
+                    <th>{{ __('Status') }}</th>
                     <th>Featured</th>
                     <th>Action</th>
                 </tr>
@@ -339,7 +339,7 @@
     </div>
     <div class="db-tbl-footer">
         <span class="db-tbl-info" id="projInfo">
-            Showing {{ $recentProjects->count() }} of {{ $totalProjects }} projects
+            {{ __('Showing') }} {{ $recentProjects->count() }} {{ __('of') }} {{ $totalProjects }} {{ __('projects') }}
         </span>
         <a href="{{ route('projects.index') }}" class="db-view-all">
             View All <i class="fas fa-arrow-right"></i>
@@ -356,7 +356,7 @@
             <div class="db-card-title">
                 <i class="fas fa-book-open" style="color:#a855f7"></i> Recent Stories
             </div>
-            <div class="db-card-sub">Latest published stories</div>
+            <div class="db-card-sub">Latest {{ __('published') }} stories</div>
         </div>
         <a href="{{ route('stories.index') }}" class="db-view-all">
             View All <i class="fas fa-arrow-right"></i>
@@ -925,7 +925,7 @@ document.getElementById('projSearch').addEventListener('input', function () {
         row.style.display = m ? '' : 'none';
         if (m) v++;
     });
-    document.getElementById('projInfo').textContent = `Showing ${v} of {{ $totalProjects }} projects`;
+    document.getElementById('projInfo').textContent = `{{ __('Showing') }} ${v} {{ __('of') }} {{ $totalProjects }} {{ __('projects') }}`;
 });
 </script>
 @endpush

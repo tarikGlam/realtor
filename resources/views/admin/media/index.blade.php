@@ -1,15 +1,16 @@
-@extends('layouts.admin')
+@extends('admin.layouts.master')
 
 @section('title', 'Media Library')
 
 @section('content')
-<div class="container-fluid">
-    <div class="row mb-3">
-        <div class="col-12 d-flex justify-content-between align-items-center">
-            <h4 class="mb-sm-0 font-size-18">Media Library</h4>
-            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadModal">
-                <i class="fas fa-upload"></i> Upload Media
-            </button>
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box mb-3 d-sm-flex align-items-center justify-content-between">
+                <h4 class="mb-0 font-size-18">Media Library</h4>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadModal">
+                    <x-tabler-upload class="me-1" /> Upload Media
+                </button>
+            </div>
         </div>
     </div>
 
@@ -26,7 +27,7 @@
                                 @endforeach
                             </select>
                             <input type="text" name="search" class="form-control" placeholder="Search..." value="{{ request('search') }}">
-                            <button class="btn btn-outline-secondary" type="submit"><i class="fas fa-search"></i></button>
+                            <button class="btn btn-outline-secondary" type="submit"><x-tabler-search /></button>
                         </div>
                     </form>
                 </div>
@@ -41,7 +42,6 @@
             </div>
         </div>
     </div>
-</div>
 
 <!-- Upload Modal -->
 <div class="modal fade" id="uploadModal" tabindex="-1">

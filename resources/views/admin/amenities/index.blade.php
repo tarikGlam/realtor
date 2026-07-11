@@ -4,19 +4,20 @@
 
 @section('content')
 
-<div class="page-header">
-    <div class="header-content">
-        <h1><i class="fas fa-th-large me-2" style="color:var(--primary)"></i>Amenities</h1>
-        <p>Manage global amenity templates used across projects</p>
+<div class="row">
+    <div class="col-12">
+        <div class="page-title-box mb-3 d-sm-flex align-items-center justify-content-between">
+            <h4 class="mb-0 font-size-18">Amenities</h4>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createAmenityModal">
+                <x-tabler-plus class="me-1" /> Add Amenity
+            </button>
+        </div>
     </div>
-    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createAmenityModal">
-        <i class="fas fa-plus"></i> Add Amenity
-    </button>
 </div>
 
 @if(session('success'))
     <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
-        <i class="fas fa-check-circle me-2"></i>{{ session('success') }}
+        <x-tabler-circle-check class="me-2" />{{ session('success') }}
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
 @endif
@@ -53,7 +54,7 @@
                             @if($amenity->icon)
                                 <img src="{{ asset($amenity->icon) }}" alt="{{ $amenity->title }}" class="amenity-icon-img">
                             @else
-                                <div class="amenity-icon-placeholder"><i class="fas fa-star"></i></div>
+                                <div class="amenity-icon-placeholder"><x-tabler-star /></div>
                             @endif
                         </div>
                     </td>
@@ -62,17 +63,17 @@
                         @php $projectCount = $amenity->projects->count(); @endphp
                         @if($projectCount > 0)
                             <span class="projects-badge projects-badge-active">
-                                <i class="fas fa-building me-1"></i>{{ $projectCount }} Project{{ $projectCount > 1 ? 's' : '' }}
+                                <x-tabler-building class="me-1" />{{ $projectCount }} Project{{ $projectCount > 1 ? 's' : '' }}
                             </span>
                         @else
                             <span class="projects-badge projects-badge-none">
-                                <i class="fas fa-minus me-1"></i>Not used
+                                <x-tabler-minus class="me-1" />Not used
                             </span>
                         @endif
                     </td>
                     <td>
                         <span class="date-text">
-                            <i class="fas fa-clock me-1" style="color:var(--text-muted)"></i>
+                            <x-tabler-clock class="me-1" />
                             {{ $amenity->created_at->format('d M Y') }}
                         </span>
                     </td>
@@ -82,16 +83,17 @@
                                 data-bs-toggle="modal" data-bs-target="#editAmenityModal"
                                 data-id="{{ $amenity->id }}"
                                 data-title="{{ $amenity->title }}"
+                                data-description="{{ $amenity->description }}"
                                 data-icon="{{ $amenity->icon ? asset($amenity->icon) : '' }}"
                                 title="Edit">
-                                <i class="fas fa-pencil-alt"></i>
+                                <x-tabler-pencil />
                             </button>
                             <button class="action-btn action-btn-delete"
                                 data-bs-toggle="modal" data-bs-target="#deleteAmenityModal"
                                 data-id="{{ $amenity->id }}"
                                 data-title="{{ $amenity->title }}"
                                 title="Delete">
-                                <i class="fas fa-trash-alt"></i>
+                                <x-tabler-trash />
                             </button>
                         </div>
                     </td>
@@ -111,11 +113,11 @@
 
 @else
 <div class="empty-state">
-    <i class="fas fa-th-large"></i>
+    <x-tabler-layout-dashboard />
     <h4>No Amenities Yet</h4>
     <p>Create your first amenity template to use across projects.</p>
     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createAmenityModal">
-        <i class="fas fa-plus me-1"></i> Add First Amenity
+        <x-tabler-plus class="me-1" /> Add First Amenity
     </button>
 </div>
 @endif
@@ -126,8 +128,8 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content admin-modal">
             <div class="modal-header">
-                <h5 class="modal-title"><i class="fas fa-plus-circle me-2"></i>Add New Amenity</h5>
-                <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>
+                <h5 class="modal-title"><x-tabler-circle-plus class="me-2" />Add New Amenity</h5>
+                <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><x-tabler-x /></button>
             </div>
             <form action="{{ route('amenities.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
@@ -137,13 +139,17 @@
                         <input type="text" name="title" class="form-control-admin"
                                placeholder="e.g. Swimming Pool" required>
                     </div>
+                    <div class="mb-3">
+                        <label class="form-label-admin">Short Description <small class="text-muted">(Optional)</small></label>
+                        <textarea name="description" class="form-control-admin" rows="3" placeholder="Brief description of the amenity..."></textarea>
+                    </div>
                     <div class="mb-1">
                         <label class="form-label-admin">Icon <small class="text-muted">(PNG only, max 512KB)</small></label>
                         <div class="icon-upload-wrap">
                             <input type="file" name="icon" id="createIconInput" class="file-input" accept=".png">
                             <label for="createIconInput" class="icon-upload-label">
                                 <div class="icon-upload-preview" id="createIconPreview">
-                                    <i class="fas fa-cloud-upload-alt" style="font-size:1.5rem; color:var(--primary); opacity:0.6;"></i>
+                                    <x-tabler-cloud-upload />
                                     <span>Click to upload PNG</span>
                                 </div>
                             </label>
@@ -152,7 +158,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i> Save Amenity</button>
+                    <button type="submit" class="btn btn-primary"><x-tabler-device-floppy class="me-1" /> Save Amenity</button>
                 </div>
             </form>
         </div>
@@ -165,8 +171,8 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content admin-modal">
             <div class="modal-header">
-                <h5 class="modal-title"><i class="fas fa-edit me-2"></i>Edit Amenity</h5>
-                <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>
+                <h5 class="modal-title"><x-tabler-pencil class="me-2" />Edit Amenity</h5>
+                <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><x-tabler-x /></button>
             </div>
             <form id="editAmenityForm" action="" method="POST" enctype="multipart/form-data">
                 @csrf
@@ -175,6 +181,10 @@
                     <div class="mb-3">
                         <label class="form-label-admin">Title <span class="text-danger">*</span></label>
                         <input type="text" name="title" id="editAmenityTitle" class="form-control-admin" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label-admin">Short Description <small class="text-muted">(Optional)</small></label>
+                        <textarea name="description" id="editAmenityDescription" class="form-control-admin" rows="3"></textarea>
                     </div>
                     <div class="mb-1">
                         <label class="form-label-admin">Icon <small class="text-muted">(Leave empty to keep current)</small></label>
@@ -188,7 +198,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i> Update Amenity</button>
+                    <button type="submit" class="btn btn-primary"><x-tabler-device-floppy class="me-1" /> Update Amenity</button>
                 </div>
             </form>
         </div>
@@ -202,12 +212,12 @@
         <div class="modal-content admin-modal">
             <div class="modal-header" style="background:rgba(239,68,68,0.08); border-bottom-color:rgba(239,68,68,0.2);">
                 <h5 class="modal-title" style="color:var(--danger)">
-                    <i class="fas fa-trash me-2"></i>Delete Amenity
+                    <x-tabler-trash class="me-2" />Delete Amenity
                 </h5>
-                <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>
+                <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><x-tabler-x /></button>
             </div>
             <div class="modal-body text-center py-4">
-                <i class="fas fa-exclamation-triangle fa-3x mb-3" style="color:var(--warning)"></i>
+                <x-tabler-alert-triangle class="mb-3" />
                 <p class="mb-1">Are you sure you want to delete</p>
                 <strong id="deleteAmenityTitle" style="color:var(--text-primary); font-size:1rem;"></strong>?
                 <br><small class="text-muted mt-2 d-block">This will remove it from all projects.</small>
@@ -217,7 +227,7 @@
                 <form id="deleteAmenityForm" action="" method="POST">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="btn btn-danger"><i class="fas fa-trash me-1"></i> Delete</button>
+                    <button type="submit" class="btn btn-danger"><x-tabler-trash class="me-1" /> Delete</button>
                 </form>
             </div>
         </div>
@@ -368,8 +378,10 @@ $(document).ready(function () {
         const id    = btn.data('id');
         const title = btn.data('title');
         const icon  = btn.data('icon');
+        const description = btn.data('description');
 
         $('#editAmenityTitle').val(title);
+        $('#editAmenityDescription').val(description);
         $('#editAmenityForm').attr('action', '{{ url("admin/amenities") }}/' + id); // ✅ ঠিক
 
         const preview = $('#editIconPreview');
@@ -377,7 +389,7 @@ $(document).ready(function () {
             preview.html(`<img src="${icon}" alt="current icon">`);
         } else {
             preview.html(`
-                <i class="fas fa-cloud-upload-alt" style="font-size:1.5rem; color:var(--primary); opacity:0.6;"></i>
+                <x-tabler-cloud-upload />
                 <span>Click to upload PNG</span>
             `);
         }

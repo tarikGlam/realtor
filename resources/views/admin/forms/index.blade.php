@@ -1,15 +1,16 @@
-@extends('layouts.admin')
+@extends('admin.layouts.master')
 
 @section('title', 'Form Builder')
 
 @section('content')
-<div class="container-fluid">
-    <div class="row mb-3">
-        <div class="col-12 d-flex justify-content-between align-items-center">
-            <h4 class="mb-sm-0 font-size-18">Form Builder</h4>
-            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal">
-                <i class="fas fa-plus"></i> Create Form
-            </button>
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box mb-3 d-sm-flex align-items-center justify-content-between">
+                <h4 class="mb-0 font-size-18">Form Builder</h4>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal">
+                    <x-tabler-plus class="me-1" /> Create Form
+                </button>
+            </div>
         </div>
     </div>
 
@@ -41,12 +42,12 @@
                                 </td>
                                 <td>
                                     <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editModal{{ $form->id }}">
-                                        <i class="fas fa-edit"></i> Edit
+                                        <x-tabler-pencil /> Edit
                                     </button>
                                     <form action="{{ route('forms.destroy', $form->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
+                                        <button class="btn btn-sm btn-outline-danger"><x-tabler-trash /></button>
                                     </form>
                                 </td>
                             </tr>
@@ -114,7 +115,6 @@
             </div>
         </div>
     </div>
-</div>
 
 <!-- Create Modal -->
 <div class="modal fade" id="createModal" tabindex="-1">

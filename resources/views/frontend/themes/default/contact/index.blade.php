@@ -29,7 +29,7 @@
                         {{-- Email --}}
                         <div class="one_third has-animation" data-delay="100">
                             <div class="clapat-icon">
-                                <i class="fa fa-paper-plane fa-2x" aria-hidden="true"></i>
+                                <x-tabler-send />
                             </div>
                             <h5 class="secondary-font">
                                 <a href="mailto:info@{{ config('cms.company_name') }}.com.bd" class="link">
@@ -42,7 +42,7 @@
                         {{-- Address --}}
                         <div class="one_third has-animation" data-delay="200">
                             <div class="clapat-icon">
-                                <i class="fa fa-map-marker fa-2x" aria-hidden="true"></i>
+                                <x-tabler-map-pin />
                             </div>
                             <h5 class="secondary-font">
                                 Atlas Rangs Plaza, 07 Sk. Mujib Road, Agrabad C/A, Chattogram
@@ -53,7 +53,7 @@
                         {{-- Phone --}}
                         <div class="one_third last has-animation" data-delay="300">
                             <div class="clapat-icon">
-                                <i class="fa fa-phone fa-2x" aria-hidden="true"></i>
+                                <x-tabler-phone />
                             </div>
                             <h5 class="secondary-font">09617124124</h5>
                             <p>Phone</p>

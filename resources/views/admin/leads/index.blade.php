@@ -1,18 +1,17 @@
 @extends('admin.layouts.master')
 
 @section('content')
-<div class="container my-5">
-    <div class="row mb-4">
-        <div class="col-md-12">
-            <h2 style="font-family: 'Playfair Display', serif; font-weight: 800; color: #0f3a5e;">
-                <i class="fas fa-users"></i> Manage Leads
-            </h2>
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box mb-3">
+                <h4 class="mb-0 font-size-18">Manage Leads</h4>
+            </div>
         </div>
     </div>
 
     @if (session('success'))
         <div class="alert alert-success alert-dismissible fade show" role="alert">
-            <i class="fas fa-check-circle"></i> {{ session('success') }}
+            <x-tabler-circle-check /> {{ session('success') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
@@ -37,7 +36,7 @@
 
     <div class="table-responsive">
         <table class="table table-hover align-middle">
-            <thead style="background: linear-gradient(135deg, #0f3a5e 0%, #1a4d7a 100%); color: white;">
+            <thead>
                 <tr>
                     <th>ID</th>
                     <th>Date</th>
@@ -80,12 +79,12 @@
                             </form>
                         </td>
                         <td>
-                            <a href="{{ route('leads.show', $lead->id) }}" class="btn btn-sm btn-info text-white">
-                                <i class="fas fa-eye"></i> View
+                            <a href="{{ route('leads.show', $lead->id) }}" class="btn btn-sm btn-primary">
+                                <x-tabler-eye /> View
                             </a>
                             <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal"
                                     data-bs-target="#deleteModal{{ $lead->id }}">
-                                <i class="fas fa-trash"></i> Delete
+                                <x-tabler-trash /> Delete
                             </button>
 
                             <!-- Delete Modal -->
@@ -115,7 +114,7 @@
                 @empty
                     <tr>
                         <td colspan="7" class="text-center py-4">
-                            <i class="fas fa-inbox" style="font-size: 2rem; color: #ccc;"></i><br>
+                            <x-tabler-inbox /><br>
                             <p class="text-muted mt-2">No leads found.</p>
                         </td>
                     </tr>
@@ -127,5 +126,4 @@
     <div class="d-flex justify-content-center mt-4">
         {{ $leads->links('pagination::bootstrap-4') }}
     </div>
-</div>
 @endsection

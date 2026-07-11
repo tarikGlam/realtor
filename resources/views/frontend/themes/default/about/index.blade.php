@@ -63,7 +63,7 @@
                             <hr><hr><hr>
                             <div class="acc-icon-wrap parallax-wrap">
                                 <div class="acc-button-icon parallax-element">
-                                    <i class="fa fa-angle-down"></i>
+                                    <x-tabler-chevron-down />
                                 </div>
                             </div>
                         </div>
@@ -85,7 +85,7 @@
                             <hr><hr><hr>
                             <div class="acc-icon-wrap parallax-wrap">
                                 <div class="acc-button-icon parallax-element">
-                                    <i class="fa fa-angle-down"></i>
+                                    <x-tabler-chevron-down />
                                 </div>
                             </div>
                         </div>
@@ -111,7 +111,7 @@
                             <hr><hr><hr>
                             <div class="acc-icon-wrap parallax-wrap">
                                 <div class="acc-button-icon parallax-element">
-                                    <i class="fa fa-angle-down"></i>
+                                    <x-tabler-chevron-down />
                                 </div>
                             </div>
                         </div>
@@ -133,7 +133,7 @@
                             <hr><hr><hr>
                             <div class="acc-icon-wrap parallax-wrap">
                                 <div class="acc-button-icon parallax-element">
-                                    <i class="fa fa-angle-down"></i>
+                                    <x-tabler-chevron-down />
                                 </div>
                             </div>
                         </div>

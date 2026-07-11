@@ -4,14 +4,15 @@
 
 @section('content')
 
-<div class="page-header">
-    <div class="header-content">
-        <h1><i class="fas fa-building me-2" style="color:var(--primary)"></i>Projects</h1>
-        <p>Manage all real estate projects</p>
+<div class="row">
+    <div class="col-12">
+        <div class="page-title-box mb-3 d-sm-flex align-items-center justify-content-between">
+            <h4 class="mb-0 font-size-18">Projects</h4>
+            <a href="{{ route('projects.create') }}" class="btn btn-primary">
+                <x-tabler-plus class="me-1" /> Add Project
+            </a>
+        </div>
     </div>
-    <a href="{{ route('projects.create') }}" class="btn btn-primary">
-        <i class="fas fa-plus"></i> Add Project
-    </a>
 </div>
 
 @if($projects->count() > 0)
@@ -23,11 +24,11 @@
                 @if($project->featured_image)
                     <img src="{{ asset($project->featured_image) }}" alt="{{ $project->title }}">
                 @else
-                    <div class="proj-img-placeholder"><i class="fas fa-building fa-3x"></i></div>
+                    <div class="proj-img-placeholder"><x-tabler-building /></div>
                 @endif
 
                 @if($project->is_featured)
-                    <span class="proj-badge-featured"><i class="fas fa-star me-1"></i>Featured</span>
+                    <span class="proj-badge-featured"><x-tabler-star class="me-1" />Featured</span>
                 @endif
 
                 <span class="proj-status-badge proj-status-{{ $project->status }}">
@@ -36,11 +37,11 @@
 
                 <div class="proj-overlay-actions">
                     <a href="{{ route('projects.edit', $project->id) }}" class="soa-btn soa-edit" title="Edit">
-                        <i class="fas fa-pencil-alt"></i>
+                        <x-tabler-pencil />
                     </a>
                     <button class="soa-btn soa-delete" data-bs-toggle="modal" data-bs-target="#deleteProjectModal"
                         data-id="{{ $project->id }}" data-title="{{ $project->title }}" title="Delete">
-                        <i class="fas fa-trash-alt"></i>
+                        <x-tabler-trash />
                     </button>
                 </div>
             </div>
@@ -49,31 +50,31 @@
                 <h5 class="proj-title">{{ $project->title }}</h5>
                 <div class="proj-meta">
                     @if($project->location)
-                        <span><i class="fas fa-map-marker-alt me-1"></i>{{ $project->location }}</span>
+                        <span><x-tabler-map-pin class="me-1" />{{ $project->location }}</span>
                     @endif
                     @if($project->type)
-                        <span><i class="fas fa-tag me-1"></i>{{ $project->type }}</span>
+                        <span><x-tabler-tag class="me-1" />{{ $project->type }}</span>
                     @endif
                 </div>
                 <div class="proj-specs">
     @if($project->building_height)
-        <span><i class="fas fa-building me-1"></i>{{ $project->building_height }}</span>
+        <span><x-tabler-building class="me-1" />{{ $project->building_height }}</span>
     @endif
 
     @if($project->number_of_units)
-        <span><i class="fas fa-layer-group me-1"></i>{{ $project->number_of_units }}</span>
+        <span><x-tabler-layers-difference class="me-1" />{{ $project->number_of_units }}</span>
     @endif
 
     @if($project->unit_per_floor)
-        <span><i class="fas fa-th-large me-1"></i>{{ $project->unit_per_floor }}</span>
+        <span><x-tabler-layout-dashboard class="me-1" />{{ $project->unit_per_floor }}</span>
     @endif
 
     @if($project->bedroom_option)
-        <span><i class="fas fa-bed me-1"></i>{{ $project->bedroom_option }}</span>
+        <span><x-tabler-bed class="me-1" />{{ $project->bedroom_option }}</span>
     @endif
 </div>
                 <div class="proj-amenity-count">
-                    <i class="fas fa-th-list me-1" style="color:var(--primary)"></i>
+                    <x-tabler-list class="me-1" />
                     {{ $project->amenities_count }} amenities
                 </div>
             </div>
@@ -91,11 +92,11 @@
 
 @else
 <div class="empty-state">
-    <i class="fas fa-building"></i>
+    <x-tabler-building />
     <h4>No Projects Yet</h4>
     <p>Start by creating your first project.</p>
     <a href="{{ route('projects.create') }}" class="btn btn-primary">
-        <i class="fas fa-plus"></i> Create First Project
+        <x-tabler-plus /> Create First Project
     </a>
 </div>
 @endif
@@ -106,11 +107,11 @@
     <div class="modal-dialog modal-dialog-centered modal-sm">
         <div class="modal-content admin-modal">
             <div class="modal-header" style="background:rgba(239,68,68,0.1); border-bottom-color:rgba(239,68,68,0.2);">
-                <h5 class="modal-title" style="color:var(--danger)"><i class="fas fa-trash me-2"></i>Delete Project</h5>
-                <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>
+                <h5 class="modal-title" style="color:var(--danger)"><x-tabler-trash class="me-2" />Delete Project</h5>
+                <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><x-tabler-x /></button>
             </div>
             <div class="modal-body text-center py-4">
-                <i class="fas fa-exclamation-triangle fa-3x mb-3" style="color:var(--warning)"></i>
+                <x-tabler-alert-triangle class="mb-3" />
                 <p class="mb-1">Delete <strong id="deleteProjectTitle"></strong>?</p>
                 <small class="text-muted">All images, files and amenities will be permanently deleted.</small>
             </div>
@@ -118,7 +119,7 @@
                 <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
                 <form id="deleteProjectForm" action="" method="POST">
                     @csrf @method('DELETE')
-                    <button type="submit" class="btn btn-danger"><i class="fas fa-trash me-1"></i>Delete</button>
+                    <button type="submit" class="btn btn-danger"><x-tabler-trash class="me-1" />Delete</button>
                 </form>
             </div>
         </div>

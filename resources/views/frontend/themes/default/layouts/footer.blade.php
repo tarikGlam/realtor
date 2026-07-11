@@ -8,16 +8,16 @@
                         <div class="socials-wrap disable-drag">
                             <ul class="socials">
                                 @if(setting('social.facebook'))
-                                <li><span class="parallax-wrap"><a class="parallax-element" href="{{ setting('social.facebook') }}" target="_blank"><i class="fa fa-facebook"></i></a></span></li>
+                                <li><span class="parallax-wrap"><a class="parallax-element" href="{{ setting('social.facebook') }}" target="_blank"><x-tabler-brand-facebook /></a></span></li>
                                 @endif
                                 @if(setting('social.youtube'))
-                                <li><span class="parallax-wrap"><a class="parallax-element" href="{{ setting('social.youtube') }}" target="_blank"><i class="fa fa-youtube"></i></a></span></li>
+                                <li><span class="parallax-wrap"><a class="parallax-element" href="{{ setting('social.youtube') }}" target="_blank"><x-tabler-brand-youtube /></a></span></li>
                                 @endif
                                 @if(setting('social.linkedin'))
-                                <li><span class="parallax-wrap"><a class="parallax-element" href="{{ setting('social.linkedin') }}" target="_blank"><i class="fa fa-linkedin"></i></a></span></li>
+                                <li><span class="parallax-wrap"><a class="parallax-element" href="{{ setting('social.linkedin') }}" target="_blank"><x-tabler-brand-linkedin /></a></span></li>
                                 @endif
                                 @if(setting('social.instagram'))
-                                <li><span class="parallax-wrap"><a class="parallax-element" href="{{ setting('social.instagram') }}" target="_blank"><i class="fa fa-instagram"></i></a></span></li>
+                                <li><span class="parallax-wrap"><a class="parallax-element" href="{{ setting('social.instagram') }}" target="_blank"><x-tabler-brand-instagram /></a></span></li>
                                 @endif
                             </ul>
                         </div>

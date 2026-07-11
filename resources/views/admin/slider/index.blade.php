@@ -361,26 +361,28 @@
 <div class="container-fluid py-4">
 
     <!-- Page Header -->
-    <div class="page-header">
-        <div class="page-title">
-            <h1><i class="fas fa-images"></i> Slider Management</h1>
-            <p>Manage your website sliders and banners</p>
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box mb-3 d-sm-flex align-items-center justify-content-between">
+                <h4 class="mb-0 font-size-18">{{ __('Sliders') }}</h4>
+                <div class="d-flex gap-2 flex-wrap">
+                    <a href="{{ route('sliders.create') }}" class="btn btn-primary">
+                        <x-tabler-plus class="me-1" /> {{ __('Add New Slider') }}
+                    </a>
+                </div>
+            </div>
         </div>
-        <a href="{{ route('sliders.create') }}" class="btn-add">
-            <i class="fas fa-plus-circle"></i> Add New Slider
-        </a>
     </div>
-
     <!-- Alerts -->
     @if(session('success'))
         <div class="alert alert-success">
-            <i class="fas fa-check-circle"></i> {{ session('success') }}
+            <x-tabler-circle-check /> {{ session('success') }}
         </div>
     @endif
 
     @if($errors->any())
         <div class="alert alert-danger">
-            <i class="fas fa-exclamation-circle"></i>
+            <x-tabler-alert-circle />
             {{ $errors->first() }}
         </div>
     @endif
@@ -397,14 +399,14 @@
                              alt="Slider #{{ $slider->id }}">
                     @else
                         <div class="no-image-placeholder">
-                            <i class="fas fa-image"></i>
+                            <x-tabler-photo />
                             No Image
                         </div>
                     @endif
 
                     <!-- Status Badge -->
                     <span class="status-badge-img {{ $slider->is_active ? 'active' : 'inactive' }}">
-                        <i class="fas {{ $slider->is_active ? 'fa-eye' : 'fa-eye-slash' }}"></i>
+                        @if($slider->is_active) <x-tabler-eye /> @else <x-tabler-eye-off /> @endif
                         {{ $slider->is_active ? 'Active' : 'Inactive' }}
                     </span>
 
@@ -419,7 +421,7 @@
                             <button type="submit"
                                     class="action-btn {{ $slider->is_active ? 'toggle-active' : 'toggle-inactive' }}"
                                     title="{{ $slider->is_active ? 'Deactivate' : 'Activate' }}">
-                                <i class="fas {{ $slider->is_active ? 'fa-eye' : 'fa-eye-slash' }}"></i>
+                                @if($slider->is_active) <x-tabler-eye /> @else <x-tabler-eye-off /> @endif
                             </button>
                         </form>
 
@@ -427,7 +429,7 @@
                         <a href="{{ route('sliders.edit', $slider->id) }}"
                            class="action-btn btn-edit"
                            title="Edit">
-                            <i class="fas fa-pencil-alt"></i>
+                            <x-tabler-pencil />
                         </a>
 
                         {{-- Delete — Bootstrap 5 attributes --}}
@@ -436,7 +438,7 @@
                                 title="Delete"
                                 data-bs-toggle="modal"
                                 data-bs-target="#deleteModal{{ $slider->id }}">
-                            <i class="fas fa-trash-alt"></i>
+                            <x-tabler-trash />
                         </button>
                     </div>
                 </div>
@@ -458,7 +460,7 @@
                     <div class="modal-content">
                         <div class="modal-header bg-danger text-white" style="border-bottom:none;">
                             <h6 class="modal-title fw-bold mb-0" id="deleteModalLabel{{ $slider->id }}">
-                                <i class="fas fa-trash-alt"></i> Delete Slider
+                                <x-tabler-trash /> Delete Slider
                             </h6>
                             <button type="button"
                                     class="btn-close btn-close-white"
@@ -472,7 +474,7 @@
                                      alt="Slider"
                                      class="modal-delete-img">
                             @else
-                                <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3 d-block"></i>
+                                <x-tabler-alert-triangle style="width: 48px; height: 48px; color: var(--warning); margin-bottom: 1rem;" />
                             @endif
                             <p class="mb-0" style="font-size: 0.9rem; color: var(--text-secondary);">
                                 Are you sure you want to permanently delete
@@ -490,7 +492,7 @@
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn-modal-delete">
-                                    <i class="fas fa-trash-alt"></i> Delete
+                                    <x-tabler-trash /> Delete
                                 </button>
                             </form>
                         </div>
@@ -500,11 +502,11 @@
 
         @empty
             <div class="empty-state">
-                <i class="fas fa-images"></i>
-                <h4>No Sliders Yet</h4>
+                <x-tabler-photo />
+                <h4>{{ __('No Sliders Yet') }}</h4>
                 <p>You haven't added any sliders. Create your first one now!</p>
                 <a href="{{ route('sliders.create') }}" class="btn-create-first">
-                    <i class="fas fa-plus-circle"></i> Create First Slider
+                    <x-tabler-circle-plus /> Create First Slider
                 </a>
             </div>
         @endforelse

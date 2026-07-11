@@ -15,11 +15,21 @@ class MenuController extends Controller
     {
         $menus = Menu::all();
         // Ensure primary and footer menus exist
-        if ($menus->isEmpty()) {
-            Menu::create(['name' => 'Primary Navigation', 'location' => 'primary']);
-            Menu::create(['name' => 'Footer Links', 'location' => 'footer']);
-            $menus = Menu::all();
+        $locations = [
+            'primary' => 'Primary Navigation',
+            'footer' => 'Footer Column 1',
+            'footer2' => 'Footer Column 2',
+            'footer3' => 'Footer Column 3',
+            'footer4' => 'Footer Column 4',
+        ];
+
+        foreach ($locations as $loc => $name) {
+            if (!Menu::where('location', $loc)->exists()) {
+                Menu::create(['name' => $name, 'location' => $loc]);
+            }
         }
+
+        $menus = Menu::all();
         return view('admin.menus.index', compact('menus'));
     }
 
@@ -63,6 +73,9 @@ class MenuController extends Controller
         
         \Illuminate\Support\Facades\Cache::forget('menu_primary');
         \Illuminate\Support\Facades\Cache::forget('menu_footer');
+        \Illuminate\Support\Facades\Cache::forget('menu_footer2');
+        \Illuminate\Support\Facades\Cache::forget('menu_footer3');
+        \Illuminate\Support\Facades\Cache::forget('menu_footer4');
     }
 
     public function storeItem(Request $request, Menu $menu)
@@ -83,6 +96,9 @@ class MenuController extends Controller
 
         \Illuminate\Support\Facades\Cache::forget('menu_primary');
         \Illuminate\Support\Facades\Cache::forget('menu_footer');
+        \Illuminate\Support\Facades\Cache::forget('menu_footer2');
+        \Illuminate\Support\Facades\Cache::forget('menu_footer3');
+        \Illuminate\Support\Facades\Cache::forget('menu_footer4');
 
         return redirect()->back()->with('success', 'Menu item added.');
     }
@@ -92,6 +108,9 @@ class MenuController extends Controller
         $item->delete();
         \Illuminate\Support\Facades\Cache::forget('menu_primary');
         \Illuminate\Support\Facades\Cache::forget('menu_footer');
+        \Illuminate\Support\Facades\Cache::forget('menu_footer2');
+        \Illuminate\Support\Facades\Cache::forget('menu_footer3');
+        \Illuminate\Support\Facades\Cache::forget('menu_footer4');
         return redirect()->back()->with('success', 'Menu item deleted.');
     }
 }

@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('admin.layouts.master')
 
 @section('title', 'Page Builder: ' . $page->title)
 
@@ -7,11 +7,10 @@
 @endsection
 
 @section('content')
-<div class="container-fluid">
     <div class="row mb-3">
         <div class="col-12 d-flex justify-content-between align-items-center">
             <h4 class="mb-sm-0 font-size-18">Page Builder: {{ $page->title }}</h4>
-            <a href="{{ route('pages.index') }}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back to Pages</a>
+            <a href="{{ route('pages.index') }}" class="btn btn-secondary"><x-tabler-arrow-left /> Back to Pages</a>
         </div>
     </div>
 
@@ -38,7 +37,7 @@
                                 @endforeach
                             </select>
                         </div>
-                        <button class="btn btn-primary w-100"><i class="fas fa-plus"></i> Add Block</button>
+                        <button class="btn btn-primary w-100"><x-tabler-plus /> Add Block</button>
                     </form>
                 </div>
             </div>
@@ -59,7 +58,7 @@
                             <div class="list-group-item" data-id="{{ $block->id }}" style="margin-bottom: 10px; border: 1px solid #ddd; background: #fff;">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div>
-                                        <i class="fas fa-arrows-alt text-muted me-3" style="cursor: grab;"></i>
+                                        <x-tabler-arrows-maximize class="text-muted me-3" />
                                         <strong>{{ $block->name }}</strong> 
                                         <span class="badge bg-info ms-2">{{ $block->type }}</span>
                                         @if(!$block->is_active)
@@ -67,14 +66,14 @@
                                         @endif
                                     </div>
                                     <div>
-                                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editModal{{ $block->id }}"><i class="fas fa-code"></i> Edit JSON</button>
-                                        <button class="btn btn-sm btn-outline-danger" onclick="deleteBlock({{ $block->id }})"><i class="fas fa-trash"></i></button>
+                                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editModal{{ $block->id }}"><x-tabler-code /> Edit JSON</button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="deleteBlock({{ $block->id }})"><x-tabler-trash /></button>
                                     </div>
                                 </div>
                             </div>
                         @empty
                             <div class="text-center py-4 text-muted">
-                                <i class="fas fa-cubes mb-2" style="font-size:2rem;"></i>
+                                <x-tabler-box-multiple class="mb-2" />
                                 <p>No blocks added to this page yet.</p>
                             </div>
                         @endforelse
@@ -83,7 +82,6 @@
             </div>
         </div>
     </div>
-</div>
 
 <!-- Edit Modals -->
 @foreach($page->blocks as $block)

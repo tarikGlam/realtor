@@ -4,18 +4,19 @@
 
 @section('content')
 
-<div class="page-header">
-    <div class="header-content">
-        <h1><i class="fas fa-book-open me-2" style="color:var(--primary)"></i>Stories</h1>
-        <p>Manage all stories and their categories</p>
-    </div>
-    <div class="d-flex gap-2 flex-wrap">
-        <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#categoryModal">
-            <i class="fas fa-tags"></i> Manage Categories
-        </button>
-        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createStoryModal">
-            <i class="fas fa-plus"></i> Add Story
-        </button>
+<div class="row">
+    <div class="col-12">
+        <div class="page-title-box mb-3 d-sm-flex align-items-center justify-content-between">
+            <h4 class="mb-0 font-size-18">Stories</h4>
+            <div class="d-flex gap-2 flex-wrap">
+                <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#categoryModal">
+                    <x-tabler-tags class="me-1" /> Manage Categories
+                </button>
+                <a href="{{ route('stories.create') }}" class="btn btn-primary">
+                    <x-tabler-plus class="me-1" /> Add Story
+                </a>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -35,24 +36,19 @@
                         <img src="{{ asset($story->image) }}" alt="{{ $story->title }}">
                     @else
                         <div class="story-img-placeholder">
-                            <i class="fas fa-image fa-3x"></i>
+                            <x-tabler-photo />
                         </div>
                     @endif
 
                     <div class="story-overlay-actions">
-                        <button class="soa-btn soa-edit" data-bs-toggle="modal" data-bs-target="#editStoryModal"
-                            data-id="{{ $story->id }}"
-                            data-title="{{ $story->title }}"
-                            data-category="{{ $story->category_id }}"
-                            data-image="{{ asset($story->image) }}"
-                            title="Edit">
-                            <i class="fas fa-pencil-alt"></i>
-                        </button>
+                        <a href="{{ route('stories.edit', $story->id) }}" class="soa-btn soa-edit" title="Edit">
+                            <x-tabler-pencil />
+                        </a>
                         <button class="soa-btn soa-delete" data-bs-toggle="modal" data-bs-target="#deleteStoryModal"
                             data-id="{{ $story->id }}"
                             data-title="{{ $story->title }}"
                             title="Delete">
-                            <i class="fas fa-trash-alt"></i>
+                            <x-tabler-trash />
                         </button>
                     </div>
 
@@ -64,7 +60,7 @@
                 <div class="story-body">
                     <h5 class="story-title">{{ $story->title }}</h5>
                     <p class="story-desc">{!! Str::limit(strip_tags($story->description), 80) !!}</p>
-                    <span class="story-date"><i class="fas fa-clock me-1"></i>{{ $story->created_at->diffForHumans() }}</span>
+                    <span class="story-date"><x-tabler-clock class="me-1" />{{ $story->created_at->diffForHumans() }}</span>
                 </div>
             </div>
         </div>
@@ -79,139 +75,14 @@
 
 @else
     <div class="empty-state">
-        <i class="fas fa-book-open"></i>
+        <x-tabler-book />
         <h4>No Stories Yet</h4>
         <p>Start by creating your first story.</p>
-        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createStoryModal">
-            <i class="fas fa-plus"></i> Create First Story
-        </button>
+        <a href="{{ route('stories.create') }}" class="btn btn-primary">
+            <x-tabler-plus /> Create First Story
+        </a>
     </div>
 @endif
-
-
-{{-- ==================== CREATE STORY MODAL ==================== --}}
-<div class="modal fade" id="createStoryModal" tabindex="-1">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content admin-modal">
-            <div class="modal-header">
-                <h5 class="modal-title"><i class="fas fa-plus-circle me-2"></i>Add New Story</h5>
-                <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>
-            </div>
-            <form action="{{ route('stories.store') }}" method="POST" enctype="multipart/form-data" id="createStoryForm">
-                @csrf
-                <div class="modal-body">
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <label class="form-label-admin">Title <span class="text-danger">*</span></label>
-                            <input type="text" name="title" class="form-control-admin" placeholder="Story title..." required>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label-admin">Category <span class="text-danger">*</span></label>
-                            <select name="category_id" class="form-control-admin" required>
-                                <option value="">— Select Category —</option>
-                                @foreach($categories as $cat)
-                                    <option value="{{ $cat->id }}">{{ $cat->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label-admin">Description <span class="text-danger">*</span></label>
-                            <textarea name="description" id="createDescription" class="form-control-admin" rows="4" placeholder="Story description..."></textarea>
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label-admin">Image</label>
-                            <div class="drop-zone" id="createDropZone">
-                                <input type="file" name="image" id="createStoryImage" class="drop-zone__input" accept="image/*">
-                                <div class="drop-zone__content" id="createDropContent">
-                                    <i class="fas fa-cloud-upload-alt drop-zone__icon"></i>
-                                    <p class="drop-zone__text">Drag & drop image here</p>
-                                    <span class="drop-zone__sub">or <label for="createStoryImage" class="drop-zone__browse">browse file</label></span>
-                                    <small class="drop-zone__hint">PNG, JPG, WEBP supported</small>
-                                </div>
-                                <div class="drop-zone__preview" id="createDropPreview" style="display:none;">
-                                    <img id="createPreviewImg" src="" alt="Preview">
-                                    <button type="button" class="drop-zone__remove" id="createRemoveImg" title="Remove image">
-                                        <i class="fas fa-times"></i>
-                                    </button>
-                                    <div class="drop-zone__overlay">
-                                        <i class="fas fa-exchange-alt me-1"></i> Click or drop to change
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i> Save Story</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
-
-{{-- ==================== EDIT STORY MODAL ==================== --}}
-<div class="modal fade" id="editStoryModal" tabindex="-1">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content admin-modal">
-            <div class="modal-header">
-                <h5 class="modal-title"><i class="fas fa-edit me-2"></i>Edit Story</h5>
-                <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>
-            </div>
-            <form id="editStoryForm" action="" method="POST" enctype="multipart/form-data">
-                @csrf
-                @method('PUT')
-                <div class="modal-body">
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <label class="form-label-admin">Title <span class="text-danger">*</span></label>
-                            <input type="text" name="title" id="editTitle" class="form-control-admin" required>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label-admin">Category <span class="text-danger">*</span></label>
-                            <select name="category_id" id="editCategory" class="form-control-admin" required>
-                                <option value="">— Select Category —</option>
-                                @foreach($categories as $cat)
-                                    <option value="{{ $cat->id }}">{{ $cat->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label-admin">Description <span class="text-danger">*</span></label>
-                            <textarea name="description" id="editDescription" class="form-control-admin" rows="4"></textarea>
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label-admin">Image <small class="text-muted">(Leave empty to keep current)</small></label>
-                            <div class="drop-zone" id="editDropZone">
-                                <input type="file" name="image" id="editStoryImage" class="drop-zone__input" accept="image/*">
-                                <div class="drop-zone__content" id="editDropContent">
-                                    <i class="fas fa-cloud-upload-alt drop-zone__icon"></i>
-                                    <p class="drop-zone__text">Drag & drop image here</p>
-                                    <span class="drop-zone__sub">or <label for="editStoryImage" class="drop-zone__browse">browse file</label></span>
-                                    <small class="drop-zone__hint">PNG, JPG, WEBP supported</small>
-                                </div>
-                                <div class="drop-zone__preview" id="editDropPreview" style="display:none;">
-                                    <img id="editPreviewImg" src="" alt="Preview">
-                                    <button type="button" class="drop-zone__remove" id="editRemoveImg" title="Remove image">
-                                        <i class="fas fa-times"></i>
-                                    </button>
-                                    <div class="drop-zone__overlay">
-                                        <i class="fas fa-exchange-alt me-1"></i> Click or drop to change
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i> Update Story</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
 
 
 {{-- ==================== DELETE STORY MODAL ==================== --}}
@@ -219,11 +90,11 @@
     <div class="modal-dialog modal-dialog-centered modal-sm">
         <div class="modal-content admin-modal">
             <div class="modal-header" style="background: rgba(239,68,68,0.1); border-bottom-color: rgba(239,68,68,0.2);">
-                <h5 class="modal-title" style="color:var(--danger)"><i class="fas fa-trash me-2"></i>Delete Story</h5>
-                <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>
+                <h5 class="modal-title" style="color:var(--danger)"><x-tabler-trash class="me-2" />Delete Story</h5>
+                <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><x-tabler-x /></button>
             </div>
             <div class="modal-body text-center py-4">
-                <i class="fas fa-exclamation-triangle fa-3x mb-3" style="color:var(--warning)"></i>
+                <x-tabler-alert-triangle class="mb-3" />
                 <p class="mb-0">Are you sure you want to delete <strong id="deleteStoryTitle"></strong>?</p>
                 <small class="text-muted">This action cannot be undone.</small>
             </div>
@@ -231,7 +102,7 @@
                 <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
                 <form id="deleteStoryForm" action="" method="POST">
                     @csrf @method('DELETE')
-                    <button type="submit" class="btn btn-danger"><i class="fas fa-trash me-1"></i> Delete</button>
+                    <button type="submit" class="btn btn-danger"><x-tabler-trash class="me-1" /> Delete</button>
                 </form>
             </div>
         </div>
@@ -244,8 +115,8 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content admin-modal">
             <div class="modal-header">
-                <h5 class="modal-title"><i class="fas fa-tags me-2"></i>Story Categories</h5>
-                <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>
+                <h5 class="modal-title"><x-tabler-tags class="me-2" />Story Categories</h5>
+                <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><x-tabler-x /></button>
             </div>
             <div class="modal-body">
                 <form action="{{ route('stories.categories.store') }}" method="POST" class="mb-4">
@@ -253,7 +124,7 @@
                     <label class="form-label-admin">New Category</label>
                     <div class="d-flex gap-2">
                         <input type="text" name="name" class="form-control-admin flex-grow-1" placeholder="Category name..." required>
-                        <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i></button>
+                        <button type="submit" class="btn btn-primary"><x-tabler-plus /></button>
                     </div>
                 </form>
 
@@ -261,14 +132,14 @@
                     @forelse($categories as $cat)
                     <div class="cat-item" id="cat-row-{{ $cat->id }}">
                         <div class="cat-view-mode">
-                            <span class="cat-name"><i class="fas fa-tag me-2" style="color:var(--primary)"></i>{{ $cat->name }}</span>
+                            <span class="cat-name"><x-tabler-tag class="me-2" />{{ $cat->name }}</span>
                             <div class="cat-actions">
                                 <button class="cat-btn cat-btn-edit" onclick="editCatRow({{ $cat->id }}, '{{ addslashes($cat->name) }}')">
-                                    <i class="fas fa-pencil-alt"></i>
+                                    <x-tabler-pencil />
                                 </button>
                                 <button class="cat-btn cat-btn-delete" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal"
                                     data-id="{{ $cat->id }}" data-name="{{ $cat->name }}">
-                                    <i class="fas fa-trash"></i>
+                                    <x-tabler-trash />
                                 </button>
                             </div>
                         </div>
@@ -280,19 +151,19 @@
                                 <button type="button" class="cat-btn"
                                     style="background:rgba(16,185,129,0.15); color:var(--success)"
                                     onclick="updateCategory({{ $cat->id }})">
-                                    <i class="fas fa-check"></i>
+                                    <x-tabler-check />
                                 </button>
                                 <button type="button" class="cat-btn"
                                     style="background:rgba(107,114,128,0.1); color:var(--text-muted)"
                                     onclick="cancelCatEdit({{ $cat->id }})">
-                                    <i class="fas fa-times"></i>
+                                    <x-tabler-x />
                                 </button>
                             </div>
                         </div>
                     </div>
                     @empty
                     <div class="text-center py-3 text-muted">
-                        <i class="fas fa-inbox me-2"></i>No categories yet.
+                        <x-tabler-inbox class="me-2" />No categories yet.
                     </div>
                     @endforelse
                 </div>
@@ -307,11 +178,11 @@
     <div class="modal-dialog modal-dialog-centered modal-sm">
         <div class="modal-content admin-modal">
             <div class="modal-header" style="background: rgba(239,68,68,0.1); border-bottom-color: rgba(239,68,68,0.2);">
-                <h5 class="modal-title" style="color:var(--danger)"><i class="fas fa-trash me-2"></i>Delete Category</h5>
-                <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>
+                <h5 class="modal-title" style="color:var(--danger)"><x-tabler-trash class="me-2" />Delete Category</h5>
+                <button type="button" class="btn-close-modal" data-bs-dismiss="modal"><x-tabler-x /></button>
             </div>
             <div class="modal-body text-center py-4">
-                <i class="fas fa-exclamation-triangle fa-3x mb-3" style="color:var(--warning)"></i>
+                <x-tabler-alert-triangle class="mb-3" />
                 <p class="mb-0">Delete category <strong id="deleteCatName"></strong>?</p>
                 <small class="text-muted">Stories in this category may be affected.</small>
             </div>
@@ -319,7 +190,7 @@
                 <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
                 <form id="deleteCategoryForm" action="" method="POST">
                     @csrf @method('DELETE')
-                    <button type="submit" class="btn btn-danger"><i class="fas fa-trash me-1"></i> Delete</button>
+                    <button type="submit" class="btn btn-danger"><x-tabler-trash class="me-1" /> Delete</button>
                 </form>
             </div>
         </div>
@@ -809,7 +680,7 @@ function updateCategory(id) {
         data: { _token: '{{ csrf_token() }}', name: name },
         success: function () {
             $('#cat-row-' + id + ' .cat-name').html(
-                '<i class="fas fa-tag me-2" style="color:var(--primary)"></i>' + $('<div>').text(name).html()
+                '<x-tabler-tag class="me-2" />' + $('<div>').text(name).html()
             );
             $('#cat-row-' + id + ' .cat-btn-edit').attr(
                 'onclick', "editCatRow(" + id + ", '" + name.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "')"

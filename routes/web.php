@@ -40,33 +40,6 @@ Route::get('/locale/{lang}', function ($lang) {
 })->name('locale.switch');
 
 
-Route::get('/migrate', function () {
-
-    // Maintenance mode (optional but recommended)
-    //Artisan::call('down');
-
-    // Clear all cache
-    Artisan::call('cache:clear');
-    Artisan::call('route:clear');
-    Artisan::call('config:clear');
-    Artisan::call('view:clear');
-    Artisan::call('optimize:clear');
-
-    // Run migration
-    //Artisan::call('migrate', [
-    //    '--force' => true
-    //]);
-
-    // Re-cache আবার (optional)
-    // Route cache is skipped because this file still contains closure routes.
-    Artisan::call('config:cache');
-
-    // Back to live
-    //Artisan::call('up');
-
-    return "Maintenance cache refresh completed.";
-})->middleware('auth');
-
 Auth::routes();
 
 // ──────────────────────────────────────
@@ -87,7 +60,7 @@ Route::middleware(['auth'])->group(function () {
     Route::patch('admin/sliders/{slider}/toggle', [SliderController::class, 'toggle'])->name('sliders.toggle');
 
     // ── Stories ──
-    Route::resource('admin/stories', StoryController::class)->except(['create', 'show']);
+    Route::resource('admin/stories', StoryController::class)->except(['show']);
 
     Route::prefix('admin/stories/categories')->name('stories.categories.')->group(function () {
         Route::post('/store', [StoryController::class, 'storeCategory'])->name('store');
@@ -103,7 +76,7 @@ Route::middleware(['auth'])->group(function () {
     });
 
     Route::resource('admin/press-media', PressMediaController::class)
-        ->except(['create', 'show'])
+        ->except(['show'])
         ->parameters(['press-media' => 'pressMedia']);
 
     // ── Projects ──

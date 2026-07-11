@@ -70,7 +70,7 @@
                             <div id="footer-container">
                                 <div class="button-wrap left disable-drag swiper-prev">
                                     <div class="icon-wrap parallax-wrap">
-                                        <div class="button-icon parallax-element"><i class="fa fa-angle-left"></i>
+                                        <div class="button-icon parallax-element"><x-tabler-chevron-left />
                                         </div>
                                     </div>
                                     <div class="button-text sticky left"><span data-hover="Prev Slide">Prev
@@ -79,7 +79,7 @@
                                 <div class="swiper-pagination disable-drag"></div>
                                 <div class="button-wrap right disable-drag swiper-next">
                                     <div class="icon-wrap parallax-wrap">
-                                        <div class="button-icon parallax-element"><i class="fa fa-angle-right"></i>
+                                        <div class="button-icon parallax-element"><x-tabler-chevron-right />
                                         </div>
                                     </div>
                                     <div class="button-text sticky right"><span data-hover="Next Slide">Next
